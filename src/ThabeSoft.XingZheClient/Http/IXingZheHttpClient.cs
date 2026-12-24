@@ -22,12 +22,12 @@ public interface IXingZheHttpClient
 
 
     /// <summary>
-    /// 获取活动列表 GET: api/v1/pgworkout/?offset=0&limit=16&sport=&year=&month=
+    /// 获取活动列表 GET: api/v1/pgworkout/?offset={0:int}&amp;limit={16:int}&amp;sport={Type?}&amp;year={int?}&amp;month={int?}
     /// </summary>
     /// <param name="query">查询参数</param>
     Task<ApiResponse<ActivitiesData>> GetActivitiesAsync(ActivitiesQuery query, CancellationToken cancellationToken = default);
     /// <summary>
-    /// 获取活动详情 GET: api/v1/pgworkout/{activityId}/?segments=true&slopes=true&pois=true&laps=true
+    /// 获取活动详情 GET: api/v1/pgworkout/{activityId:long}/?segments={bool}&amp;slopes={bool}&amp;pois={bool}&amp;laps={bool}
     /// </summary>
     Task<ApiResponse<ActivityData>> GetActivityAsync(ActivityQuery query, CancellationToken cancellationToken = default);
     /// <summary>
@@ -38,16 +38,14 @@ public interface IXingZheHttpClient
 
 
     /// <summary>
-    /// 下载活动Fit Get: api/v1/workout/{activityId}/fit/
+    /// 下载活动Fit Get: api/v1/workout/{activityId:long}/fit/
     /// </summary>
     /// <param name="destination">保存到目标流</param>
     /// <param name="activityId">活动Id</param>
     Task DownloadActivityFitAsync(Stream destination, long activityId, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// 下载活动Gpx Get: api/v1/workout/{activityId}/gpx/
-    /// 行者官方 GPX 仅包含时间、经纬度等基础轨迹数据。
-    /// 如需心率、踏频、功率等完整数据，请使用 <see cref="IActivityExporter"/> 系列导出本地生成的 GPX/TCX。
+    /// 下载活动Gpx Get: api/v1/workout/{activityId:long}/gpx/
     /// </summary>
     /// <param name="destination">保存到目标流</param>
     /// <param name="activityId">活动Id</param>
