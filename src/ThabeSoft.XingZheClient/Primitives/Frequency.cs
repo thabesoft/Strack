@@ -17,43 +17,43 @@ public readonly record struct Frequency :
     public static Frequency Zero { get; } = new(0);
 
 
-    private Frequency(double perMinute) => PerMinute = perMinute;
+    private Frequency(double perMinute) => BeatsPerMinute = perMinute;
     /// <summary>
     /// 分/次
     /// </summary
-    public static Frequency FromPerMinute(double perMinute) => new(perMinute);
+    public static Frequency FromBeatsPerMinute(double perMinute) => new(perMinute);
     /// <summary>
     /// 时/次
     /// </summary
-    public static Frequency FromPerSecond(double perSecond) => FromPerMinute(perSecond * 60);
+    public static Frequency FromBeatsPerSecond(double perSecond) => FromBeatsPerMinute(perSecond * 60);
 
 
     /// <summary>
     /// 次/分
     /// </summary>
-    public double PerMinute { get; }
+    public double BeatsPerMinute { get; }
     /// <summary>
     /// 次/秒
     /// </summary>
-    public double PerSecond => PerMinute / 60;
+    public double BeatsPerSecond => BeatsPerMinute / 60;
 
 
-    public int CompareTo(Frequency other) => PerMinute.CompareTo(other.PerMinute);
-    public override string ToString() => $"{PerMinute:0.##} bpm";
+    public int CompareTo(Frequency other) => BeatsPerMinute.CompareTo(other.BeatsPerMinute);
+    public override string ToString() => $"{BeatsPerMinute:0.##} bpm";
 
 
 
     public static Frequency operator +(Frequency left, Frequency right) =>
-        FromPerMinute(left.PerMinute + right.PerMinute);
+        FromBeatsPerMinute(left.BeatsPerMinute + right.BeatsPerMinute);
     public static Frequency operator /(Frequency left, double right) =>
-        FromPerMinute(left.PerMinute / right);
+        FromBeatsPerMinute(left.BeatsPerMinute / right);
 
     public static bool operator >(Frequency left, Frequency right) =>
-        left.PerMinute > right.PerMinute;
+        left.BeatsPerMinute > right.BeatsPerMinute;
     public static bool operator >=(Frequency left, Frequency right) =>
-        left.PerMinute >= right.PerMinute;
+        left.BeatsPerMinute >= right.BeatsPerMinute;
     public static bool operator <(Frequency left, Frequency right) =>
-        left.PerMinute < right.PerMinute;
+        left.BeatsPerMinute < right.BeatsPerMinute;
     public static bool operator <=(Frequency left, Frequency right) =>
-        left.PerMinute <= right.PerMinute;
+        left.BeatsPerMinute <= right.BeatsPerMinute;
 }

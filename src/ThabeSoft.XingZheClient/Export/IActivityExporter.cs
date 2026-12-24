@@ -19,8 +19,8 @@ public interface IActivityExporter
 
     Task ExportAsync(
         Stream destination,
-        ActivityDetail detail,
-        ActivitySampleCollection sampleCollection,
+        ActivityData data,
+        IReadOnlyList<ActivitySample> samples,
         CancellationToken cancellationToken = default);
 }
 
@@ -34,13 +34,13 @@ public static class ActivityExporterExtensions
         /// </summary>
         /// <param name="directory">目录</param>
         /// <param name="name">名称, 无需扩展名</param>
-        /// <param name="detail">详情</param>
-        /// <param name="sampleCollection">采样点集合</param>
+        /// <param name="data">详情</param>
+        /// <param name="samples">采样点集合</param>
         public async Task ExportToFileAsync(
             string directory,
             string name,
-            ActivityDetail detail,
-            ActivitySampleCollection sampleCollection,
+            ActivityData data,
+            IReadOnlyList<ActivitySample> samples,
             bool overwrite = false,
             CancellationToken cancellationToken = default)
         {
@@ -60,21 +60,21 @@ public static class ActivityExporterExtensions
                 bufferSize: 4096,
                 useAsync: true);
 
-            await exporter.ExportAsync(fs, detail, sampleCollection, cancellationToken);
+            await exporter.ExportAsync(fs, data, samples, cancellationToken);
         }
 
         /// <summary>
         /// 导出到字符串
         /// </summary>
-        /// <param name="detail">详情</param>
-        /// <param name="sampleCollection">采样点集合</param>
+        /// <param name="data">详情</param>
+        /// <param name="samples">采样点集合</param>
         public async Task<string> ExportToStringAsync(
-            ActivityDetail detail,
-            ActivitySampleCollection sampleCollection,
+            ActivityData data,
+            IReadOnlyList<ActivitySample> samples,
             CancellationToken cancellationToken = default)
         {
             await using var ms = new MemoryStream();
-            await exporter.ExportAsync(ms, detail, sampleCollection, cancellationToken);
+            await exporter.ExportAsync(ms, data, samples, cancellationToken);
 
             return Encoding.UTF8.GetString(ms.GetBuffer(), 0, (int)ms.Length);
         }

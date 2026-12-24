@@ -7,6 +7,26 @@ namespace ThabeSoft.XingZheClient.Internals;
 
 internal static class Guard
 {
+    extension<T>(T? param) where T : notnull
+    {
+        /// <summary>
+        /// 必须是 > 0 的自然数
+        /// </summary>
+        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        [DebuggerStepThrough]
+        [StackTraceHidden]
+        public T Required(
+            string? errorMessage = null,
+            [CallerArgumentExpression(nameof(param))] string? paramName = null)
+        {
+            if (param is null)
+                throw new ArgumentNullException(paramName, errorMessage ?? "不可为空");
+
+            return param;
+        }
+    }
+
+    // T : INumber<T>
     extension<T>(T param) where T : INumber<T>
     {
         /// <summary>
@@ -41,7 +61,6 @@ internal static class Guard
             return param;
         }
 
-
         /// <summary>
         /// 在指定范围内
         /// </summary>
@@ -64,6 +83,7 @@ internal static class Guard
         }
     }
 
+    //  T : struct, Enum
     extension<T>(T param) where T : struct, Enum
     {
         /// <summary>
@@ -83,6 +103,7 @@ internal static class Guard
         }
     }
 
+    // T : struct
     extension<T>(T param) where T : struct
     {
         /// <summary>
@@ -97,6 +118,26 @@ internal static class Guard
         {
             if (param.Equals(default))
                 throw new ArgumentException(errorMessage ?? $"不可为默认值", paramName);
+
+            return param;
+        }
+    }
+
+    // T : string
+    extension(string? param)
+    {
+        /// <summary>
+        /// 必须是非空或非空白字符
+        /// </summary>
+        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        [DebuggerStepThrough]
+        [StackTraceHidden]
+        public string NotNullOrWhiteSpace(
+            string? errorMessage = null,
+            [CallerArgumentExpression(nameof(param))] string? paramName = null)
+        {
+            if (string.IsNullOrWhiteSpace(param))
+                throw new ArgumentException(errorMessage ?? $"不可为空或空白字符", paramName);
 
             return param;
         }

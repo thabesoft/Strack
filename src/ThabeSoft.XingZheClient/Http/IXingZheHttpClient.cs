@@ -1,8 +1,8 @@
 ﻿using System.Net.Http.Json;
+using ThabeSoft.XingZheClient.Account;
+using ThabeSoft.XingZheClient.Activities;
 using ThabeSoft.XingZheClient.Export;
-using ThabeSoft.XingZheClient.Http.Account;
-using ThabeSoft.XingZheClient.Http.Activities;
-using ThabeSoft.XingZheClient.Http.Json;
+using ThabeSoft.XingZheClient.Json;
 
 namespace ThabeSoft.XingZheClient.Http;
 
@@ -12,29 +12,29 @@ public interface IXingZheHttpClient
     /// 发送验证码 POST: api/v1/mobile/send_sms/
     /// </summary>
     /// <param name="payload">请求参数</param>
-    Task<ApiResponse> SendSmsCodeAsync(SendSmsCodeRequest payload, CancellationToken cancellationToken = default);
+    Task<ApiResponse> SendSmsCodeAsync(SendSmsCodePayload payload, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// 用验证码登录 POST: api/v1/user/mobile/login/
     /// </summary>
     /// <param name="payload">请求参数</param>
-    Task<ApiResponse<LoginResponse>> LoginBySmsCodeAsync(LoginBySmsCodeRequest payload, CancellationToken cancellationToken = default);
+    Task<ApiResponse<LoginData>> LoginBySmsCodeAsync(LoginBySmsCodePayload payload, CancellationToken cancellationToken = default);
 
 
     /// <summary>
     /// 获取活动列表 GET: api/v1/pgworkout/?offset=0&limit=16&sport=&year=&month=
     /// </summary>
     /// <param name="query">查询参数</param>
-    Task<ApiResponse<ActivitiesResponse>> GetActivitiesAsync(ActivitiesRequest query, CancellationToken cancellationToken = default);
+    Task<ApiResponse<ActivitiesData>> GetActivitiesAsync(ActivitiesQuery query, CancellationToken cancellationToken = default);
     /// <summary>
     /// 获取活动详情 GET: api/v1/pgworkout/{activityId}/?segments=true&slopes=true&pois=true&laps=true
     /// </summary>
-    Task<ApiResponse<ActivityResponse>> GetActivityAsync(ActivityRequest query, CancellationToken cancellationToken = default);
+    Task<ApiResponse<ActivityData>> GetActivityAsync(ActivityQuery query, CancellationToken cancellationToken = default);
     /// <summary>
     /// 获取活动采样点 GET: api/v1/pgworkout/{activityId}/stream/
     /// </summary>
     /// <param name="activityId">活动Id</param>
-    Task<ApiResponse<ActivitySamplesResponse>> GetActivitySamplesAsync(long activityId, CancellationToken cancellationToken = default);
+    Task<ApiResponse<ActivitySamplesData>> GetActivitySamplesAsync(long activityId, CancellationToken cancellationToken = default);
 
 
     /// <summary>
@@ -61,7 +61,7 @@ internal sealed class XingZheHttpClient(HttpClient httpClient) : IXingZheHttpCli
     #region --账号--
 
     public async Task<ApiResponse> SendSmsCodeAsync(
-        SendSmsCodeRequest payload,
+        SendSmsCodePayload payload,
         CancellationToken cancellationToken = default)
     {
         const string url = $"api/v1/mobile/send_sms/";
@@ -69,7 +69,7 @@ internal sealed class XingZheHttpClient(HttpClient httpClient) : IXingZheHttpCli
         using var response = await httpClient.PostAsJsonAsync(
               requestUri: url,
               value: payload,
-              JsonContext.SendSmsCodeRequest,
+              JsonContext.SendSmsCodePayload,
               cancellationToken: cancellationToken);
 
         response.EnsureSuccessStatusCode();
@@ -78,20 +78,20 @@ internal sealed class XingZheHttpClient(HttpClient httpClient) : IXingZheHttpCli
              jsonTypeInfo: JsonContext.ApiResponse,
              cancellationToken: cancellationToken);
     }
-    public async Task<ApiResponse<LoginResponse>> LoginBySmsCodeAsync(
-        LoginBySmsCodeRequest payload,
+    public async Task<ApiResponse<LoginData>> LoginBySmsCodeAsync(
+        LoginBySmsCodePayload payload,
         CancellationToken cancellationToken = default)
     {
         using var response = await httpClient.PostAsJsonAsync(
              requestUri: $"api/v1/user/mobile/login/",
              value: payload,
-             JsonContext.LoginBySmsCodeRequest,
+             JsonContext.LoginBySmsCodePayload,
              cancellationToken: cancellationToken);
 
         response.EnsureSuccessStatusCode();
 
         return await response.Content.ReadFromJsonAsync(
-             jsonTypeInfo: JsonContext.ApiResponseLoginResponse,
+             jsonTypeInfo: JsonContext.ApiResponseLoginData,
              cancellationToken: cancellationToken);
     }
 
@@ -99,31 +99,31 @@ internal sealed class XingZheHttpClient(HttpClient httpClient) : IXingZheHttpCli
 
     #region --活动--
 
-    public async Task<ApiResponse<ActivitiesResponse>> GetActivitiesAsync(
-        ActivitiesRequest query,
+    public async Task<ApiResponse<ActivitiesData>> GetActivitiesAsync(
+        ActivitiesQuery query,
         CancellationToken cancellationToken = default)
     {
         return await httpClient.GetFromJsonAsync(
              requestUri: $"api/v1/pgworkout/?{query.ToQueryString()}",
-             JsonContext.ApiResponseActivitiesResponse,
+             JsonContext.ApiResponseActivitiesData,
              cancellationToken: cancellationToken);
     }
-    public async Task<ApiResponse<ActivityResponse>> GetActivityAsync(
-        ActivityRequest query,
+    public async Task<ApiResponse<ActivityData>> GetActivityAsync(
+        ActivityQuery query,
         CancellationToken cancellationToken = default)
     {
         return await httpClient.GetFromJsonAsync(
              requestUri: $"api/v1/pgworkout/{query.ActivityId}/?{query.ToQueryString()}",
-             JsonContext.ApiResponseActivityResponse,
+             JsonContext.ApiResponseActivityData,
              cancellationToken: cancellationToken);
     }
-    public async Task<ApiResponse<ActivitySamplesResponse>> GetActivitySamplesAsync(
+    public async Task<ApiResponse<ActivitySamplesData>> GetActivitySamplesAsync(
         long activityId,
         CancellationToken cancellationToken = default)
     {
         return await httpClient.GetFromJsonAsync(
              requestUri: $"api/v1/pgworkout/{activityId}/stream/",
-             JsonContext.ApiResponseActivitySamplesResponse,
+             JsonContext.ApiResponseActivitySamplesData,
              cancellationToken: cancellationToken);
     }
 

@@ -16,17 +16,17 @@ internal sealed class TcxV2_0ActivityExporter : IActivityExporter
 
     public Task ExportAsync(
         Stream destination,
-        ActivityDetail detail,
-        ActivitySampleCollection sampleCollection,
+        ActivityData data,
+        IReadOnlyList<ActivitySample> samples,
         CancellationToken cancellationToken = default)
     {
-        var xDocument = ToXDocument(detail, sampleCollection);
+        var xDocument = ToXDocument(data, samples);
         return xDocument.SaveAsync(destination, SaveOptions.None, cancellationToken);
     }
 
 
     /// <summary>
-    /// 
+    /// 导出
     /// </summary>
     /// <remarks>
     /// <?xml version="1.0" encoding="UTF-8"?>
@@ -74,10 +74,10 @@ internal sealed class TcxV2_0ActivityExporter : IActivityExporter
     ///  </ Activities >
     ///</ TrainingCenterDatabase >
     /// </remarks>
-    /// <param name="detail"></param>
-    /// <param name="sampleCollection"></param>
+    /// <param name="data"></param>
+    /// <param name="samples"></param>
     /// <returns></returns>
-    public static XDocument ToXDocument(ActivityDetail detail, ActivitySampleCollection sampleCollection)
+    public static XDocument ToXDocument(ActivityData data, IReadOnlyList<ActivitySample> samples)
     {
         XNamespace ns = "http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2";
         XNamespace xsi = "http://www.w3.org/2001/XMLSchema-instance";
@@ -88,20 +88,20 @@ internal sealed class TcxV2_0ActivityExporter : IActivityExporter
 
             new XElement(ns + "Activities",
                 new XElement(ns + "Activity",
-                    new XAttribute("Sport", FormatSportType(detail.SportType)),
+                    new XAttribute("Sport", FormatSportType(data.Workout.ActivityType)),
 
-                    new XElement(ns + "Id", FormatDateTime(detail.StartTime)),
+                    new XElement(ns + "Id", FormatDateTime(data.Workout.StartTime)),
 
                     new XElement(ns + "Lap",
-                        from p in sampleCollection.Samples
+                        from p in samples
                         where p.Position is not null
                         let lat = p.Position!.Value.Location.Latitude
                         let lng = p.Position!.Value.Location.Longitude
                         let ele = p.Position!.Value.Altitude?.Meters
                         let time = FormatDateTime(p.Timestamp.UtcDateTime)
                         let speed = p.Speed?.MetersPerSecond
-                        let cadence = p.Cadence?.PerMinute
-                        let heartrate = p.Heartrate?.PerMinute
+                        let cadence = p.Cadence?.BeatsPerMinute
+                        let heartrate = p.Heartrate?.BeatsPerMinute
                         let power = p.Power?.Watts
                         select new XElement(ns + "trkpt",
                             new XAttribute("lat", lat),

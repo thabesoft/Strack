@@ -1,12 +1,12 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace ThabeSoft.XingZheClient.Http.Account;
+namespace ThabeSoft.XingZheClient.Account;
 
 
 /// <summary>
 /// 登录响应
 /// </summary>
-public readonly struct LoginResponse
+public sealed record class LoginData
 {
     [JsonPropertyName("enuid")]
     public required string Enuid { get; init; }

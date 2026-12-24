@@ -9,14 +9,15 @@ public static class UnitExtensions
 
 
     public static Temperature ToCelsius(this double value) => Temperature.FromCelsius(value);
-    public static Frequency ToPerMinute(this double value) => Frequency.FromPerMinute(value);
+    public static Frequency ToPerMinute(this double value) => Frequency.FromBeatsPerMinute(value);
     public static Length ToMeters(this double value) => Length.FromMeters(value);
     public static Speed ToMetersPerSecond(this double value) => Speed.FromMetersPerSecond(value);
     public static Speed ToMetersPerHour(this double value) => Speed.FromMetersPerHour(value);
     public static Power ToWatts(this double value) => Power.FromWatts(value);
     public static Percentage ToPercentage(this double value) => Percentage.FromValue(value);
-    public static UnixTime ToUnixTime(this long value) => UnixTime.From(value);
-    public static UnixTime ToUnixTime(this double value) => ToUnixTime((long)value);
+    
+    public static UnixTime ToUnixTimeMilliseconds(this double value) => UnixTime.FromMilliseconds((long)value);
+    public static UnixTime ToUnixTimeSeconds(this double value) => UnixTime.FromSeconds((long)value);
 
     public static Energy ToCalories(this long value) => Energy.FromCalories(value);
     public static Mass ToKilograms(this double value) => Mass.FromKilograms(value);

@@ -2,7 +2,6 @@
 using System.Text;
 using ThabeSoft.XingZheClient.Activities;
 using ThabeSoft.XingZheClient.Http;
-using ThabeSoft.XingZheClient.Http.Activities;
 
 namespace ThabeSoft.XingZheClient.UnitTests;
 
@@ -233,7 +232,7 @@ public class XingZheWebHttpClientTests
         var xingZheHttpClient = new XingZheHttpClient(httpClient);
 
         var response = await xingZheHttpClient.GetActivitiesAsync(
-            ActivitiesRequest.From(),
+            ActivitiesQuery.From(),
             TestContext.CancellationToken);
 
         Assert.HasCount(5, response.Data.Activities);
@@ -419,7 +418,7 @@ public class XingZheWebHttpClientTests
         var xingZheHttpClient = new XingZheHttpClient(httpClient);
 
         var result = await xingZheHttpClient.GetActivityAsync(
-            default,
+            ActivityQuery.From(0),
             TestContext.CancellationToken);
 
         Assert.AreEqual(100000001, result.Data.Workout.Id);

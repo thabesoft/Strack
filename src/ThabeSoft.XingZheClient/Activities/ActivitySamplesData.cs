@@ -1,53 +1,63 @@
-﻿using System.Text.Json.Serialization;
-using ThabeSoft.XingZheClient.Activities;
+﻿using System.Collections.Immutable;
+using System.Text.Json.Serialization;
 using ThabeSoft.XingZheClient.Internals;
+using ThabeSoft.XingZheClient.Json.Converters;
 using ThabeSoft.XingZheClient.Primitives;
 
-namespace ThabeSoft.XingZheClient.Http.Activities;
+namespace ThabeSoft.XingZheClient.Activities;
 
 
 /// <summary>
 /// 活动采样点响应
 /// </summary>
-public sealed record class ActivitySamplesResponse
+public sealed record class ActivitySamplesData
 {
     /// <summary> 时间戳 - 秒级 Unix 时间戳 </summary>
     [JsonPropertyName("timestamp")]
-    public double[] Timestamp { get; init; } = [];
+    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<UnixSecondsToDateTimeOffsetJsonConverter, DateTimeOffset>))]
+    public ImmutableArray<DateTimeOffset> Timestamp { get; init; } = [];
 
     /// <summary> 速度 - 千米时 </summary>
     [JsonPropertyName("speed")]
-    public double[] Speed { get; init; } = [];
+    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<KilometersPerHourToSpeedJsonConverter, Speed>))]
+    public ImmutableArray<Speed> Speed { get; init; } = [];
 
     /// <summary> 距离 - 米 </summary>
     [JsonPropertyName("distance")]
-    public double[] Distance { get; init; } = [];
+    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<MetersToLengthJsonConverter, Length>))]
+    public ImmutableArray<Length> Distance { get; init; } = [];
 
 
     #region --位置--
 
     /// <summary> 海拔 - 米 </summary>
     [JsonPropertyName("altitude")]
-    public double[] Altitude { get; init; } = [];
+    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<MetersToLengthJsonConverter, Length>))]
+    public ImmutableArray<Length> Altitude { get; init; } = [];
 
+    /// <summary> 海拔 - 米 </summary>
     [JsonPropertyName("location")]
-    public double[][] Location { get; init; } = [];
+    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<GeoPointLongitudeFirstJsonConverter, GeoPoint>))]
+    public ImmutableArray<GeoPoint> Location { get; init; } = [];
 
     #endregion
-    
+
     #region --传感器--
 
     /// <summary> 踏频 - 次/分 </summary>
     [JsonPropertyName("cadence")]
-    public double[] Cadence { get; init; } = [];
+    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<BeatsPerMinuteToFrequencyJsonConverter, Frequency>))]
+    public ImmutableArray<Frequency> Cadence { get; init; } = [];
 
     /// <summary> 心率 - 次/分 </summary>
     [JsonPropertyName("heartrate")]
-    public double[] Heartrate { get; init; } = [];
+    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<BeatsPerMinuteToFrequencyJsonConverter, Frequency>))]
+    public ImmutableArray<Frequency> Heartrate { get; init; } = [];
 
     /// <summary> 温度 - 摄氏度</summary>
     [JsonPropertyName("temperature")]
-    public double[] Temperature { get; init; } = [];
+    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<CelsiusToTemperatureJsonConverter, Temperature>))]
+    public ImmutableArray<Temperature> Temperature { get; init; } = [];
 
     #endregion
 
@@ -55,34 +65,41 @@ public sealed record class ActivitySamplesResponse
 
     /// <summary> 功率 - 瓦 </summary>
     [JsonPropertyName("power")]
-    public double[] Power { get; init; } = [];
+    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<WattsToPowerJsonConverter, Power>))]
+    public ImmutableArray<Power> Power { get; init; } = [];
 
 
     /// <summary> 右平衡 - 百分比 </summary>
     [JsonPropertyName("right_balance")]
-    public double[] RightBalance { get; init; } = [];
+    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<PercentageJsonConverter, Percentage>))]
+    public ImmutableArray<Percentage> RightBalance { get; init; } = [];
 
     /// <summary> 右脚踏平滑度 - 百分比 </summary>
     [JsonPropertyName("right_pedal_smoothness")]
-    public double[] RightPedalSmoothness { get; init; } = [];
+    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<PercentageJsonConverter, Percentage>))]
+    public ImmutableArray<Percentage> RightPedalSmoothness { get; init; } = [];
 
     /// <summary> 右脚踏扭矩有效性 - 百分比 </summary>
     [JsonPropertyName("right_torque_effectiveness")]
-    public double[] RightTorqueEffectiveness { get; init; } = [];
+    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<PercentageJsonConverter, Percentage>))]
+    public ImmutableArray<Percentage> RightTorqueEffectiveness { get; init; } = [];
 
 
 
     /// <summary> 左平衡 - 百分比 </summary>
     [JsonPropertyName("left_balance")]
-    public double[] LeftBalance { get; init; } = [];
+    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<PercentageJsonConverter, Percentage>))]
+    public ImmutableArray<Percentage> LeftBalance { get; init; } = [];
 
     /// <summary> 左脚踏平滑度 - 百分比 </summary>
     [JsonPropertyName("left_pedal_smoothness")]
-    public double[] LeftPedalSmoothness { get; init; } = [];
+    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<PercentageJsonConverter, Percentage>))]
+    public ImmutableArray<Percentage> LeftPedalSmoothness { get; init; } = [];
 
     /// <summary> 左脚踏扭矩有效性 - 百分比 </summary>
     [JsonPropertyName("left_torque_effectiveness")]
-    public double[] LeftTorqueEffectiveness { get; init; } = [];
+    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<PercentageJsonConverter, Percentage>))]
+    public ImmutableArray<Percentage> LeftTorqueEffectiveness { get; init; } = [];
 
     #endregion
 
@@ -153,49 +170,32 @@ public sealed record class ActivitySamplesResponse
     {
         return new ActivitySample()
         {
-            Timestamp = Timestamp[index]
-                    .ToUnixTime()
-                    .ToDateTimeOffset(TimeSpan.FromHours(8)),
-            Speed = Speed.ElementAtOrNull(index)
-                    ?.ToMetersPerSecond(),
-            Distance = Distance.ElementAtOrNull(index)
-                    ?.ToMeters(),
+            Timestamp = Timestamp[index],
+            Speed = Speed.ElementAtOrNull(index),
+            Distance = Distance.ElementAtOrNull(index),
             Position = PositionAtOrNull(index),
 
             // 传感器
-            Temperature = Temperature.ElementAtOrNull(index)
-                    ?.ToCelsius(),
-            Heartrate = Heartrate.ElementAtOrNull(index)
-                    ?.ToPerMinute(),
-            Cadence = Cadence.ElementAtOrNull(index)
-                    ?.ToPerMinute(),
+            Temperature = Temperature.ElementAtOrNull(index),
+            Heartrate = Heartrate.ElementAtOrNull(index),
+            Cadence = Cadence.ElementAtOrNull(index),
 
             // 功率
-            Power = Power.ElementAtOrNull(index)
-                    ?.ToWatts(),
-            RightBalance = RightBalance.ElementAtOrNull(index)
-                    ?.ToPercentage(),
-            RightPedalSmoothness = RightPedalSmoothness.ElementAtOrNull(index)
-                    ?.ToPercentage(),
-            RightTorqueEffectiveness = RightTorqueEffectiveness.ElementAtOrNull(index)
-                    ?.ToPercentage(),
-            LeftBalance = LeftBalance.ElementAtOrNull(index)
-                    ?.ToPercentage(),
-            LeftPedalSmoothness = LeftPedalSmoothness.ElementAtOrNull(index)
-                    ?.ToPercentage(),
+            Power = Power.ElementAtOrNull(index),
+            RightBalance = RightBalance.ElementAtOrNull(index),
+            RightPedalSmoothness = RightPedalSmoothness.ElementAtOrNull(index),
+            RightTorqueEffectiveness = RightTorqueEffectiveness.ElementAtOrNull(index),
+            LeftBalance = LeftBalance.ElementAtOrNull(index),
+            LeftPedalSmoothness = LeftPedalSmoothness.ElementAtOrNull(index),
             LeftTorqueEffectiveness = LeftTorqueEffectiveness.ElementAtOrNull(index)
-                    ?.ToPercentage(),
         };
     }
     private GeoPosition? PositionAtOrNull(int index)
     {
-        var location = Location.ElementAtOrDefault(index);
-        if (location is null) return default;
+        var geoPoint = Location.ElementAtOrNull(index);
+        if (geoPoint is null) return null;
 
-        var (lng, lat) = (location[0], location[1]);
-        var geoPoint = new GeoPoint(Latitude: lat, Longitude: lng);
-        var altitude = Altitude.ElementAtOrNull(index)?.ToMeters();
-
-        return new GeoPosition(geoPoint, altitude);
+        var altitude = Altitude.ElementAtOrNull(index);
+        return new GeoPosition(geoPoint.Value, altitude);
     }
 }
