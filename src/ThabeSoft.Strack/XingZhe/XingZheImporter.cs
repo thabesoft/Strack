@@ -1,7 +1,9 @@
 ﻿using System.Collections.Immutable;
 using ThabeSoft.Strack.Activities;
 using ThabeSoft.Strack.Extensions;
+using ThabeSoft.Strack.Import;
 using ThabeSoft.Strack.Samples;
+using ThabeSoft.Strack.Sources;
 using ThabeSoft.XingZheClient;
 using ThabeSoft.XingZheClient.Activities;
 
@@ -13,12 +15,24 @@ internal sealed class XingZheImporter(
         IXingZheSourceRepository xingZheSourceProvider,
         IActivityRepository activityRepository,
         ISampleRepository sampleRepository
-    ) : IXingZheImporter
+    ) : IImporter
 {
-    public async Task ImportAsync(long activityId, CancellationToken cancellationToken)
+    public SourceType Source { get; } = SourceType.XingZhe;
+
+    public bool CanImport(IImportQuery query)
     {
+        return query is XingZheImportQuery;
+    }
+
+    public async ValueTask<ImportResult> ImportAsync(
+        IImportQuery query,
+        CancellationToken cancellationToken = default)
+    {
+        if (query is not XingZheImportQuery xingZhe)
+            throw new NotSupportedException($"不支持的查询参数: {query}");
+
         // 请求活动信息
-        var activityResponse = await client.GetActivityAsync(ActivityQuery.From(activityId), cancellationToken);
+        var activityResponse = await client.GetActivityAsync(ActivityQuery.From(xingZhe.ActivityId.Value), cancellationToken);
         if (!activityResponse.IsSuccess)
             throw new InvalidProgramException($"行者活动信息请求失败: {activityResponse.Message}");
 
@@ -41,13 +55,21 @@ internal sealed class XingZheImporter(
 
 
         // 请求采样信息
-        var samplesResponse = await client.GetActivitySamplesAsync(activityId, cancellationToken);
+        var samplesResponse = await client.GetActivitySamplesAsync(xingZhe.ActivityId.Value, cancellationToken);
         if (!samplesResponse.IsSuccess)
             throw new InvalidProgramException($"行者活动采样请求失败: {activityResponse.Message}");
         // 储存采样信息
         var samples = GetSamples(updateActivity.Id, samplesResponse.Data);
         await sampleRepository.SetRangeAsync(samples, cancellationToken);
+
+
+        return new()
+        {
+            Activity = activity,
+            Samples = samples
+        };
     }
+
 
     private static ImmutableArray<Sample> GetSamples(Activities.ActivityId activityId, ActivitySamplesData data)
     {
@@ -79,4 +101,6 @@ internal sealed class XingZheImporter(
 
         return builder.ToImmutableArray();
     }
+
+
 }

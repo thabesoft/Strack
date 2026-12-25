@@ -2,6 +2,7 @@
 using ThabeSoft.Strack;
 using ThabeSoft.Strack.Activities;
 using ThabeSoft.Strack.Export;
+using ThabeSoft.Strack.Import;
 using ThabeSoft.Strack.Samples;
 using ThabeSoft.Strack.XingZhe;
 
@@ -17,6 +18,10 @@ public static class StrackDependencyInjectionExtensions
     {
         public IServiceCollection AddStrack()
         {
+            // 导入
+            descriptors.TryAddSingleton<IImporterProvider, ImporterProvider>();
+            descriptors.TryAddSingleton<IImporter, XingZheImporter>();
+
             // 导出
             descriptors.TryAddSingleton<IExporterProvider, ExporterProvider>();
             descriptors.TryAddSingleton<IExporter, GpxV1_1Exporter>();
@@ -25,9 +30,6 @@ public static class StrackDependencyInjectionExtensions
             // 仓储
             descriptors.TryAddSingleton<IActivityRepository, ActivityRepository>();
             descriptors.TryAddSingleton<ISampleRepository, SampleRepository>();
-
-            // 行者
-            descriptors.TryAddSingleton<IXingZheImporter, XingZheImporter>();
             descriptors.TryAddSingleton<IXingZheSourceRepository, XingZheSourceRepository>();
 
             return descriptors;
