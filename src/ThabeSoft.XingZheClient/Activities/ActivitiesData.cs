@@ -20,7 +20,8 @@ public sealed record class ActivitiesData
     {
         /// <summary> 活动 Id </summary>
         [JsonPropertyName("id")]
-        public required long Id { get; init; }
+        [JsonConverter(typeof(ActivityIdConverter))]
+        public required ActivityId Id { get; init; }
 
         /// <summary> 活动 Id </summary>
         [JsonPropertyName("uuid")]

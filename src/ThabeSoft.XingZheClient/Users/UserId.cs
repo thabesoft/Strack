@@ -1,6 +1,6 @@
 ﻿using ThabeSoft.XingZheClient.Internals;
 
-namespace ThabeSoft.XingZheClient.User;
+namespace ThabeSoft.XingZheClient.Users;
 
 
 /// <summary>

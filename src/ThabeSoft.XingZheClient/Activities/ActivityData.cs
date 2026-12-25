@@ -2,7 +2,11 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using ThabeSoft.XingZheClient.Json.Converters;
+using ThabeSoft.XingZheClient.Medals;
 using ThabeSoft.XingZheClient.Primitives;
+using ThabeSoft.XingZheClient.Routes;
+using ThabeSoft.XingZheClient.Segments;
+using ThabeSoft.XingZheClient.Users;
 
 namespace ThabeSoft.XingZheClient.Activities;
 
@@ -42,7 +46,8 @@ public sealed record class ActivityData
     {
         /// <summary> 活动 Id </summary>
         [JsonPropertyName("id")]
-        public required long Id { get; init; }
+        [JsonConverter(typeof(ActivityIdConverter))]
+        public required ActivityId Id { get; init; }
 
         /// <summary> 活动 Guid </summary>
         [JsonPropertyName("uuid")]
@@ -439,7 +444,8 @@ public sealed record class ActivityData
     {
         /// <summary>  用户Id </summary>
         [JsonPropertyName("userid")]
-        public required long UserId { get; init; }
+        [JsonConverter(typeof(UserIdConverter))]
+        public required UserId UserId { get; init; }
 
         /// <summary>  用户名 </summary>
         [JsonPropertyName("username")]
@@ -534,7 +540,8 @@ public sealed record class ActivityData
         {
             /// <summary> 勋章 Id </summary>
             [JsonPropertyName("mid")]
-            public required int Id { get; init; }
+            [JsonConverter(typeof(MedalIdConverter))]
+            public required MedalId Id { get; init; }
 
             /// <summary> 图标网址 </summary>
             [JsonPropertyName("url")]
@@ -552,7 +559,8 @@ public sealed record class ActivityData
     {
         /// <summary> 赛段 Id </summary>
         [JsonPropertyName("id")]
-        public required long Id { get; init; }
+        [JsonConverter(typeof(SegmentIdConverter))]
+        public required SegmentId Id { get; init; }
 
         /// <summary> 赛段标题 </summary>
         [JsonPropertyName("title")]
@@ -560,11 +568,13 @@ public sealed record class ActivityData
 
         /// <summary> 活动 Id </summary>
         [JsonPropertyName("workout_id")]
-        public required long ActivityId { get; init; }
+        [JsonConverter(typeof(ActivityIdConverter))]
+        public required ActivityId ActivityId { get; init; }
 
         /// <summary> 路书 Id </summary>
         [JsonPropertyName("lushu_id")]
-        public required long RouteId { get; init; }
+        [JsonConverter(typeof(RouteIdConverter))]
+        public required RouteId RouteId { get; init; }
 
         /// <summary> 用时 </summary>
         [JsonPropertyName("duration")]

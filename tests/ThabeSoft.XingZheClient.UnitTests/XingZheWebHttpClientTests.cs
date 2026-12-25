@@ -421,7 +421,7 @@ public class XingZheWebHttpClientTests
             ActivityQuery.From(0),
             TestContext.CancellationToken);
 
-        Assert.AreEqual(100000001, result.Data.Info.Id);
+        Assert.AreEqual(100000001, (long)result.Data.Info.Id);
     }
 
     [TestMethod]
