@@ -1,4 +1,6 @@
 ﻿using System.Text.Json.Serialization;
+using ThabeSoft.XingZheClient.Json.Converters;
+using ThabeSoft.XingZheClient.Users;
 
 namespace ThabeSoft.XingZheClient.Account;
 
@@ -12,7 +14,8 @@ public sealed record class LoginData
     public required string Enuid { get; init; }
 
     [JsonPropertyName("userid")]
-    public required int UserId { get; init; }
+    [JsonConverter(typeof(UserIdConverter))]
+    public required UserId UserId { get; init; }
 
     [JsonPropertyName("username")]
     public required string Username { get; init; }

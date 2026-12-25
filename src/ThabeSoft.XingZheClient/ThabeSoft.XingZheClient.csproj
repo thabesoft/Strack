@@ -1,7 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<RootNamespace>ThabeSoft.XingZheClient</RootNamespace>
 		<IsAotCompatible>true</IsAotCompatible>
 		<IsTrimmable>true</IsTrimmable>
 		<EnableConfigurationBindingGenerator>true</EnableConfigurationBindingGenerator>
@@ -15,9 +14,14 @@
 		<PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="11.0.1" />
 	</ItemGroup>
 
+	<!--依赖项目-->
+	<ItemGroup>
+		<ProjectReference Include="..\ThabeSoft.Strack.Primitives\ThabeSoft.Strack.Primitives.csproj" />
+	</ItemGroup>
+
 	<!--测试可见-->
 	<ItemGroup>
-		<InternalsVisibleTo Include="ThabeSoft.XingZheClient.UnitTests" />
+		<InternalsVisibleTo Include="ThabeSoft.Strack.UnitTests" />
 	</ItemGroup>
 
 	<!--调试文件-->

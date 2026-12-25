@@ -1,7 +1,0 @@
-<Solution>
-  <Folder Name="/Tests/">
-    <Project Path="tests/ThabeSoft.XingZheClient.IntegrationTests/ThabeSoft.XingZheClient.IntegrationTests.csproj" Id="7144eeca-db6b-4fec-964d-45723e382aac" />
-    <Project Path="tests/ThabeSoft.XingZheClient.UnitTests/ThabeSoft.XingZheClient.UnitTests.csproj" />
-  </Folder>
-  <Project Path="src/ThabeSoft.XingZheClient/ThabeSoft.XingZheClient.csproj" />
-</Solution>

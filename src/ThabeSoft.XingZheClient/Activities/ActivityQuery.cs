@@ -1,5 +1,5 @@
-﻿using ThabeSoft.XingZheClient.Http;
-using ThabeSoft.XingZheClient.Internals;
+﻿using ThabeSoft.Strack.Primitives;
+using ThabeSoft.XingZheClient.Http;
 
 namespace ThabeSoft.XingZheClient.Activities;
 

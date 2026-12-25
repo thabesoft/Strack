@@ -1,8 +1,8 @@
 ﻿using System.Collections.Immutable;
 using System.Text.Json.Serialization;
-using ThabeSoft.XingZheClient.Internals;
+using ThabeSoft.Strack.Primitives.Json.Converters;
+using ThabeSoft.Strack.Primitives.Units;
 using ThabeSoft.XingZheClient.Json.Converters;
-using ThabeSoft.XingZheClient.Primitives;
 
 namespace ThabeSoft.XingZheClient.Activities;
 
@@ -45,8 +45,8 @@ public sealed record class ActivitySamplesData
     /// 坐标
     /// </summary>
     [JsonPropertyName("location")]
-    [JsonConverter(typeof(GeoPointLongitudeFirstArrayConverter))]
-    public ImmutableArray<GeoPoint> Location { get; init; } = [];
+    [JsonConverter(typeof(GeoCoordinateLongitudeFirstArrayConverter))]
+    public ImmutableArray<GeoCoordinate> Location { get; init; } = [];
 
 
 
@@ -120,99 +120,4 @@ public sealed record class ActivitySamplesData
     [JsonPropertyName("left_torque_effectiveness")]
     [JsonConverter(typeof(PercentageArrayConverter))]
     public ImmutableArray<Percentage> LeftTorqueEffectiveness { get; init; } = [];
-
-
-
-    public ActivitySampleCollection ToActivitySampleCollection()
-    {
-        var samples = new ActivitySample[Timestamp.Length];
-
-        Length maxDistanceStatistics = default;
-        // 速度
-        Statistics<Speed> speedStatistics = default;
-        Statistics<Speed> activeSpeedStatistics = default;
-        // 踏频
-        Statistics<Frequency> cadenceStatistics = default;
-        Statistics<Frequency> activeCadenceStatistics = default;
-        // 心率
-        Statistics<Frequency> heartrateStatistics = default;
-        Statistics<Frequency> activeHeartrateStatistics = default;
-        // 功率
-        Statistics<Power> powerStatistics = default;
-        Statistics<Power> activePowerStatistics = default;
-
-
-        for (int index = 0; index < samples.Length; index++)
-        {
-            var sample = samples[index] = ActivitySampleAt(index);
-
-            // 总数据
-            speedStatistics = speedStatistics.WithOptionalValue(sample.Speed);
-            maxDistanceStatistics = maxDistanceStatistics > sample.Distance ? maxDistanceStatistics : sample.Distance ?? Length.Zero;
-            cadenceStatistics = cadenceStatistics.WithOptionalValue(sample.Cadence);
-            heartrateStatistics = heartrateStatistics.WithOptionalValue(sample.Heartrate);
-            powerStatistics = powerStatistics.WithOptionalValue(sample.Power);
-
-            // 如果缺失速度或者速度<=0则认为是暂停了
-            if (sample.Speed is not { } speed || speed <= Primitives.Speed.Zero) continue;
-
-            // 活动数据
-            activeCadenceStatistics = activeCadenceStatistics.WithOptionalValue(sample.Cadence);
-            activeHeartrateStatistics = activeHeartrateStatistics.WithOptionalValue(sample.Heartrate);
-            activePowerStatistics = activePowerStatistics.WithOptionalValue(sample.Power);
-        }
-
-        return new()
-        {
-            Samples = [.. samples],
-            Statistics = new()
-            {
-                TotalDistance = maxDistanceStatistics,
-
-                Speed = speedStatistics,
-                ActiveSpeed = activeSpeedStatistics,
-
-                Cadence = cadenceStatistics,
-                ActiveCadence = activeCadenceStatistics,
-
-                Heartrate = heartrateStatistics,
-                ActiveHeartrate = activeHeartrateStatistics,
-
-                Power = powerStatistics,
-                ActivePower = activePowerStatistics
-            }
-        };
-    }
-    private ActivitySample ActivitySampleAt(int index)
-    {
-        return new ActivitySample()
-        {
-            Timestamp = Timestamp[index],
-            Speed = Speed.ElementAtOrNull(index),
-            Distance = Distance.ElementAtOrNull(index),
-            Position = PositionAtOrNull(index),
-
-            // 传感器
-            Temperature = Temperature.ElementAtOrNull(index),
-            Heartrate = Heartrate.ElementAtOrNull(index),
-            Cadence = Cadence.ElementAtOrNull(index),
-
-            // 功率
-            Power = Power.ElementAtOrNull(index),
-            RightBalance = RightBalance.ElementAtOrNull(index),
-            RightPedalSmoothness = RightPedalSmoothness.ElementAtOrNull(index),
-            RightTorqueEffectiveness = RightTorqueEffectiveness.ElementAtOrNull(index),
-            LeftBalance = LeftBalance.ElementAtOrNull(index),
-            LeftPedalSmoothness = LeftPedalSmoothness.ElementAtOrNull(index),
-            LeftTorqueEffectiveness = LeftTorqueEffectiveness.ElementAtOrNull(index)
-        };
-    }
-    private GeoPosition? PositionAtOrNull(int index)
-    {
-        var geoPoint = Location.ElementAtOrNull(index);
-        if (geoPoint is null) return null;
-
-        var altitude = Altitude.ElementAtOrNull(index);
-        return new GeoPosition(geoPoint.Value, altitude);
-    }
 }

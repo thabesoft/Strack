@@ -1,9 +1,10 @@
 ﻿using System.Collections.Immutable;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using ThabeSoft.XingZheClient.Primitives;
+using ThabeSoft.Strack.Primitives.Units;
+using ThabeSoft.XingZheClient.Json.Converters;
 
-namespace ThabeSoft.XingZheClient.Json.Converters;
+namespace ThabeSoft.Strack.Primitives.Json.Converters;
 
 
 /// <summary>
@@ -12,7 +13,7 @@ namespace ThabeSoft.XingZheClient.Json.Converters;
 /// </summary>
 /// <typeparam name="TConverter">值转换器类型</typeparam>
 /// <typeparam name="TValue">值类型</typeparam>
-internal class ArrayToImmutableArrayJsonConverter<TConverter, TValue> : JsonConverter<ImmutableArray<TValue>>
+public class ArrayToImmutableArrayJsonConverter<TConverter, TValue> : JsonConverter<ImmutableArray<TValue>>
     where TConverter : JsonConverter<TValue>, new()
 {
     private static readonly TConverter ValueConverter = new();
@@ -95,10 +96,3 @@ internal sealed class PercentageArrayConverter :
 /// </summary>
 internal sealed class KilogramsArrayConverter :
     ArrayToImmutableArrayJsonConverter<KilogramsConverter, Mass>;
-
-
-/// <summary>
-/// <c>[[116.40, 39.90], [116.41, 39.91]]</c> → <see cref="ImmutableArray"/>&lt;<see cref="GeoPoint"/>&gt;
-/// </summary>
-internal sealed class GeoPointLongitudeFirstArrayConverter :
-    ArrayToImmutableArrayJsonConverter<GeoPointLongitudeFirstJsonConverter, GeoPoint>;

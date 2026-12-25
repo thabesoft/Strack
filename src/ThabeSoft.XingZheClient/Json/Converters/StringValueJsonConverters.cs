@@ -2,7 +2,8 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using ThabeSoft.XingZheClient.Primitives;
+using ThabeSoft.Strack.Primitives.Json.Converters;
+using ThabeSoft.Strack.Primitives.Units;
 
 namespace ThabeSoft.XingZheClient.Json.Converters;
 
@@ -54,7 +55,6 @@ internal class StringValueJsonConverter<TValue>(
     }
 }
 
-
 /// <summary>
 /// <c>"https://example.com/path"</c>  → <see cref="Uri"/>
 /// </summary>
@@ -96,23 +96,21 @@ internal class StringValueSplitToImmutableArrayJsonConverter<TValue>(
     toValue: text => [.. text.Split(separator, StringSplitOptions.RemoveEmptyEntries).Select(toValue)],
     toString: value => string.Join(separator, value.Select(toString))
 );
-
 /// <summary>
 /// 行者 Bmp 区间 <c>"0;60;80;95;160"</c> → <see cref="ImmutableArray"/>&lt;<see cref="Frequency"/>>
 /// </summary>
-internal sealed class XingZheBmpBandsConverter() : StringValueSplitToImmutableArrayJsonConverter<Frequency>
+internal sealed class BmpBandsConverter() : StringValueSplitToImmutableArrayJsonConverter<Frequency>
 (
     separator: ";",
-    toValue: static text => double.Parse(text).ToPerMinute(),
+    toValue: static text => Frequency.FromBeatsPerMinute(double.Parse(text)),
     toString: static value => ((int)value.BeatsPerMinute).ToString()
 );
-
 /// <summary>
 /// 行者功率区间 <c>"0;60;80;95;160"</c> → <see cref="ImmutableArray"/>&lt;<see cref="Frequency"/>>
 /// </summary>
-internal sealed class XingZheWattsBandsConverter() : StringValueSplitToImmutableArrayJsonConverter<Power>
+internal sealed class WattsBandsConverter() : StringValueSplitToImmutableArrayJsonConverter<Power>
 (
     separator: ";",
-    toValue: static text => double.Parse(text).ToWatts(),
+    toValue: static text => Power.FromWatts(double.Parse(text)),
     toString: static value => ((int)value.Watts).ToString()
 );

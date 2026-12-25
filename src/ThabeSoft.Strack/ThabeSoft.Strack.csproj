@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<IsAotCompatible>true</IsAotCompatible>
+		<IsTrimmable>true</IsTrimmable>
+	</PropertyGroup>
+
+	<!--依赖项目-->
+	<ItemGroup>
+		<ProjectReference Include="..\ThabeSoft.Strack.Abstractions\ThabeSoft.Strack.Abstractions.csproj" />
+		<ProjectReference Include="..\ThabeSoft.XingZheClient\ThabeSoft.XingZheClient.csproj" />
+	</ItemGroup>
+
+	<!--依赖包-->
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="11.0.1" />
+	</ItemGroup>
+
+</Project>

@@ -1,4 +1,4 @@
-﻿using ThabeSoft.XingZheClient.Internals;
+﻿using ThabeSoft.Strack.Primitives;
 
 namespace ThabeSoft.XingZheClient.Users;
 
@@ -8,12 +8,10 @@ namespace ThabeSoft.XingZheClient.Users;
 /// </summary>
 public readonly record struct UserId
 {
-    private readonly long _value;
-    private UserId(long value) => _value = value;
-
-    public override string ToString() => $"UserId({_value})";
+    private UserId(long value) => Value = value;
+    public static UserId From(long value) => new(value.NonNegative("用户Id 不可为负数"));
 
 
-    public static implicit operator long(UserId id) => id._value;
-    public static explicit operator UserId(long value) => new(value.NonNegative("用户Id 不可为负数"));
+    public long Value { get; }
+    public override string ToString() => $"UserId({Value})";
 }

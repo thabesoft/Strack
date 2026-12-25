@@ -1,7 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 using ThabeSoft.XingZheClient.Account;
 using ThabeSoft.XingZheClient.Activities;
-using ThabeSoft.XingZheClient.Http;
 
 namespace ThabeSoft.XingZheClient.Json;
 

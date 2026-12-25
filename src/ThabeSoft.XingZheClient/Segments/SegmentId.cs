@@ -1,4 +1,4 @@
-﻿using ThabeSoft.XingZheClient.Internals;
+﻿using ThabeSoft.Strack.Primitives;
 
 namespace ThabeSoft.XingZheClient.Segments;
 
