@@ -8,7 +8,7 @@
 
 	<!--依赖项目-->
 	<ItemGroup>
-		<ProjectReference Include="..\ThabeSoft.Strack.Primitives\ThabeSoft.Strack.Primitives.csproj" />
+		<ProjectReference Include="..\ThabeSoft.Primitives\ThabeSoft.Primitives.csproj" />
 	</ItemGroup>
 
 </Project>

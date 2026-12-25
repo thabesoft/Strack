@@ -1,7 +1,7 @@
 ﻿using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using ThabeSoft.Strack.Primitives.Units;
+using ThabeSoft.Primitives.Units;
 using ThabeSoft.XingZheClient.Activities;
 using ThabeSoft.XingZheClient.Medals;
 using ThabeSoft.XingZheClient.Routes;

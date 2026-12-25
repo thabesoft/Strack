@@ -1,5 +1,5 @@
 ﻿using System.Text.Json.Serialization;
-using ThabeSoft.Strack.Primitives;
+using ThabeSoft.Primitives;
 
 namespace ThabeSoft.XingZheClient.Account;
 

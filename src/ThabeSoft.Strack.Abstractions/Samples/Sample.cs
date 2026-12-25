@@ -1,4 +1,4 @@
-﻿using ThabeSoft.Strack.Primitives.Units;
+﻿using ThabeSoft.Primitives.Units;
 using ThabeSoft.Strack.Activities;
 
 namespace ThabeSoft.Strack.Samples;

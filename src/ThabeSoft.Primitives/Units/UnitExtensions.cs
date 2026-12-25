@@ -2,7 +2,7 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
 
-namespace ThabeSoft.Strack.Primitives.Units;
+namespace ThabeSoft.Primitives.Units;
 
 
 public static class UnitExtensions

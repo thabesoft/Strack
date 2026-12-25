@@ -15,13 +15,13 @@
 	</ItemGroup>
 
 	<!--依赖项目-->
-	<ItemGroup>
-		<ProjectReference Include="..\ThabeSoft.Strack.Primitives\ThabeSoft.Strack.Primitives.csproj" />
-	</ItemGroup>
 
 	<!--测试可见-->
 	<ItemGroup>
 		<InternalsVisibleTo Include="ThabeSoft.Strack.UnitTests" />
+	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\ThabeSoft.Primitives\ThabeSoft.Primitives.csproj" />
 	</ItemGroup>
 
 	<!--调试文件-->

@@ -1,4 +1,4 @@
-﻿using ThabeSoft.Strack.Primitives.Json.Converters;
+﻿using ThabeSoft.Primitives.Json.Converters;
 using ThabeSoft.XingZheClient.Activities;
 using ThabeSoft.XingZheClient.Medals;
 using ThabeSoft.XingZheClient.Routes;

@@ -1,4 +1,4 @@
-﻿using ThabeSoft.Strack.Primitives;
+﻿using ThabeSoft.Primitives;
 using ThabeSoft.XingZheClient.Http;
 
 namespace ThabeSoft.XingZheClient.Activities;

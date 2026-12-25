@@ -1,7 +1,7 @@
 ﻿using System.Collections.Immutable;
 using System.Text.Json.Serialization;
-using ThabeSoft.Strack.Primitives.Json.Converters;
-using ThabeSoft.Strack.Primitives.Units;
+using ThabeSoft.Primitives.Json.Converters;
+using ThabeSoft.Primitives.Units;
 using ThabeSoft.XingZheClient.Json.Converters;
 
 namespace ThabeSoft.XingZheClient.Activities;

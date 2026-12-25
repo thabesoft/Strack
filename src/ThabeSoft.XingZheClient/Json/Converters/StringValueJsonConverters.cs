@@ -2,8 +2,8 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using ThabeSoft.Strack.Primitives.Json.Converters;
-using ThabeSoft.Strack.Primitives.Units;
+using ThabeSoft.Primitives.Json.Converters;
+using ThabeSoft.Primitives.Units;
 
 namespace ThabeSoft.XingZheClient.Json.Converters;
 

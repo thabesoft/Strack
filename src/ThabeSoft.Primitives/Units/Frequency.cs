@@ -1,6 +1,6 @@
 ﻿using System.Numerics;
 
-namespace ThabeSoft.Strack.Primitives.Units;
+namespace ThabeSoft.Primitives.Units;
 
 /// <summary>
 /// 频率

@@ -1,4 +1,4 @@
-﻿namespace ThabeSoft.Strack.Primitives.Units;
+﻿namespace ThabeSoft.Primitives.Units;
 
 
 public readonly record struct UnixTime

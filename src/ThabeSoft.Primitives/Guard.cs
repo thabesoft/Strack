@@ -2,7 +2,7 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
 
-namespace ThabeSoft.Strack.Primitives;
+namespace ThabeSoft.Primitives;
 
 
 public static class Guard

@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics;
 
-namespace ThabeSoft.Strack.Primitives;
+namespace ThabeSoft.Primitives;
 
 
 /// <summary>

@@ -1,4 +1,4 @@
-﻿using ThabeSoft.Strack.Primitives;
+﻿using ThabeSoft.Primitives;
 
 namespace ThabeSoft.Strack.XingZhe;
 

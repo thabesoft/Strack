@@ -1,10 +1,10 @@
 ﻿using System.Collections.Immutable;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using ThabeSoft.Strack.Primitives.Units;
+using ThabeSoft.Primitives.Units;
 using ThabeSoft.XingZheClient.Json.Converters;
 
-namespace ThabeSoft.Strack.Primitives.Json.Converters;
+namespace ThabeSoft.Primitives.Json.Converters;
 
 
 /// <summary>
