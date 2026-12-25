@@ -1,8 +1,11 @@
-﻿namespace ThabeSoft.Strack.XingZhe;
+﻿using System.Collections.Concurrent;
+using ThabeSoft.Strack.XingZhe;
 
-internal sealed class XingZheSourceRepository : IXingZheSourceRepository
+namespace ThabeSoft.Strack.Repositories.InMemory;
+
+internal sealed class InMemoryXingZheSourceRepository : IXingZheSourceRepository
 {
-    private readonly Dictionary<(XingZheUserId, XingZheActivityId), XingZheSource> _xingzhe = [];
+    private readonly ConcurrentDictionary<(XingZheUserId, XingZheActivityId), XingZheSource> _xingzhe = [];
 
     public ValueTask<XingZheSource> GetAsync(
         XingZheUserId userId,

@@ -1,12 +1,13 @@
-﻿using ThabeSoft.Strack.Activities;
+﻿using System.Collections.Concurrent;
+using ThabeSoft.Strack.Activities;
 using ThabeSoft.Strack.Sources;
 
-namespace ThabeSoft.Strack;
+namespace ThabeSoft.Strack.Repositories.InMemory;
 
 
-internal sealed class ActivityRepository : IActivityRepository
+internal sealed class InMemoryActivityRepository : IActivityRepository
 {
-    private readonly Dictionary<ActivityId, Activity> _items = [];
+    private readonly ConcurrentDictionary<ActivityId, Activity> _items = [];
 
 
     public ValueTask<Activity> GetBySourceAsync(SourceId sourceId, CancellationToken cancellationToken = default)

@@ -1,8 +1,8 @@
 ﻿using Microsoft.Extensions.DependencyInjection.Extensions;
-using ThabeSoft.Strack;
 using ThabeSoft.Strack.Activities;
 using ThabeSoft.Strack.Export;
 using ThabeSoft.Strack.Import;
+using ThabeSoft.Strack.Repositories.InMemory;
 using ThabeSoft.Strack.Samples;
 using ThabeSoft.Strack.XingZhe;
 
@@ -28,11 +28,17 @@ public static class StrackDependencyInjectionExtensions
             descriptors.TryAddSingleton<IExporter, TcxV2_0Exporter>();
 
             // 仓储
-            descriptors.TryAddSingleton<IActivityRepository, ActivityRepository>();
-            descriptors.TryAddSingleton<ISampleRepository, SampleRepository>();
-            descriptors.TryAddSingleton<IXingZheSourceRepository, XingZheSourceRepository>();
+            descriptors.AddInMemoryRepositories();
 
             return descriptors;
+        }
+
+
+        private void AddInMemoryRepositories()
+        {
+            descriptors.TryAddSingleton<IActivityRepository, InMemoryActivityRepository>();
+            descriptors.TryAddSingleton<ISampleRepository, InMemorySampleRepository>();
+            descriptors.TryAddSingleton<IXingZheSourceRepository, InMemoryXingZheSourceRepository>();
         }
     }
 }

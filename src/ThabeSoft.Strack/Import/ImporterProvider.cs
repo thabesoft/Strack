@@ -1,11 +1,18 @@
-﻿namespace ThabeSoft.Strack.Import;
+﻿using ThabeSoft.Strack.Sources;
+
+namespace ThabeSoft.Strack.Import;
 
 
 internal sealed class ImporterProvider(IEnumerable<IImporter> importers) : IImporterProvider
 {
-    public IImporter Get(IImportQuery query)
+    private readonly Dictionary<SourceType, IImporter> _importers =
+       importers.ToDictionary(key => key.Source);
+
+    public IImporter Get(SourceType sourceType)
     {
-        return importers.FirstOrDefault(x => x.CanImport(query))
-            ?? throw new NotSupportedException($"不支持导入: {query}");
+        if (_importers.TryGetValue(sourceType, out var exporter))
+            return exporter;
+
+        throw new NotSupportedException($"不支持导入的来源: {sourceType}");
     }
 }

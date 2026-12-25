@@ -1,13 +1,13 @@
 ﻿using System.Collections.Immutable;
 using ThabeSoft.Strack.Activities;
 using ThabeSoft.Strack.Extensions;
-using ThabeSoft.Strack.Import;
 using ThabeSoft.Strack.Samples;
 using ThabeSoft.Strack.Sources;
+using ThabeSoft.Strack.XingZhe;
 using ThabeSoft.XingZheClient;
 using ThabeSoft.XingZheClient.Activities;
 
-namespace ThabeSoft.Strack.XingZhe;
+namespace ThabeSoft.Strack.Import;
 
 
 internal sealed class XingZheImporter(

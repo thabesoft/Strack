@@ -640,11 +640,11 @@ public sealed record class ActivityData
             /// 产品名称
             /// </summary>
             [JsonPropertyName("productName")]
-            public required string ProductName { get; init; }
+            public string ProductName { get; init; } = string.Empty;
 
 
             [JsonPropertyName("product")]
-            public int Product { get; init; }
+            public JsonElement Product { get; init; }
 
             [JsonPropertyName("software_version")]
             public int SoftwareVersion { get; init; }

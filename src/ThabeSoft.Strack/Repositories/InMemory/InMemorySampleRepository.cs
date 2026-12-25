@@ -1,13 +1,14 @@
-﻿using System.Collections.Immutable;
+﻿using System.Collections.Concurrent;
+using System.Collections.Immutable;
 using ThabeSoft.Strack.Activities;
 using ThabeSoft.Strack.Samples;
 
-namespace ThabeSoft.Strack;
+namespace ThabeSoft.Strack.Repositories.InMemory;
 
 
-internal sealed class SampleRepository : ISampleRepository
+internal sealed class InMemorySampleRepository : ISampleRepository
 {
-    private readonly Dictionary<SampleId, Sample> _values = [];
+    private readonly ConcurrentDictionary<SampleId, Sample> _values = [];
 
 
     public ValueTask<Sample> GetAsync(SampleId id, CancellationToken cancellationToken = default)
