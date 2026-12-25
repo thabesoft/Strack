@@ -235,7 +235,7 @@ public class XingZheWebHttpClientTests
             ActivitiesQuery.From(),
             TestContext.CancellationToken);
 
-        Assert.HasCount(5, response.Data.Activities);
+        Assert.HasCount(5, response.Data.Items);
     }
 
     [TestMethod]
@@ -421,7 +421,7 @@ public class XingZheWebHttpClientTests
             ActivityQuery.From(0),
             TestContext.CancellationToken);
 
-        Assert.AreEqual(100000001, result.Data.Workout.Id);
+        Assert.AreEqual(100000001, result.Data.Info.Id);
     }
 
     [TestMethod]

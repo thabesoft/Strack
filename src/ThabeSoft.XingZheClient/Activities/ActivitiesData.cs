@@ -13,7 +13,7 @@ namespace ThabeSoft.XingZheClient.Activities;
 public sealed record class ActivitiesData
 {
     [JsonPropertyName("data")]
-    public required ActivityItem[] Activities { get; init; }
+    public ImmutableArray<ActivityItem> Items { get; init; } = [];
 
 
     public sealed record class ActivityItem
@@ -36,32 +36,45 @@ public sealed record class ActivitiesData
 
         /// <summary> 持续时间 </summary>
         [JsonPropertyName("duration")]
-        [JsonConverter(typeof(SecondToTimeSpanJsonConverter))]
+        [JsonConverter(typeof(SecondsConverter))]
         public required TimeSpan Duration { get; init; }
 
         /// <summary> 总距离 </summary>
         [JsonPropertyName("distance")]
-        [JsonConverter(typeof(MetersToLengthJsonConverter))]
+        [JsonConverter(typeof(MetersConverter))]
         public required Length DistanceMeters { get; init; }
-
-        /// <summary> 总爬升 </summary>
-        [JsonPropertyName("elevation_gain")]
-        [JsonConverter(typeof(MetersToLengthJsonConverter))]
-        public Length ElevationGain { get; init; }
-
-        /// <summary> 开始时间 </summary>
-        [JsonPropertyName("start_time")]
-        [JsonConverter(typeof(UnixMillisecondsToDateTimeOffsetJsonConverter))]
-        public required DateTimeOffset StartTime { get; init; }
 
         /// <summary> 缩略图 </summary>
         [JsonPropertyName("thumbnail")]
-        [JsonConverter(typeof(UriUrlJsonConverter))]
-        public Uri? Thumbnail { get; init; }
+        [JsonConverter(typeof(UrlToUriConverter))]
+        public required Uri Thumbnail { get; init; }
+
+        /// <summary> 行者热度 <a href="https://www.imxingzhe.com/document/298">官方解释</a> </summary>
+        [JsonPropertyName("credits")]
+        public required double Credits { get; init; }
+
+        /// <summary> 开始时间 </summary>
+        [JsonPropertyName("start_time")]
+        [JsonConverter(typeof(UnixMillisecondsConverter))]
+        public required DateTimeOffset StartTime { get; init; }
+
+        /// <summary> 平均速度 </summary>
+        [JsonPropertyName("avg_speed")]
+        [JsonConverter(typeof(KilometersPerHourConverter))]
+        public Speed AvgSpeed { get; init; }
+
+        /// <summary> 总爬升 </summary>
+        [JsonPropertyName("elevation_gain")]
+        [JsonConverter(typeof(MetersConverter))]
+        public Length ElevationGain { get; init; }
 
         /// <summary> 负荷 </summary>
         [JsonPropertyName("tss")]
         public double Tss { get; init; }
+
+        /// <summary> 是否是合并活动 </summary>
+        [JsonPropertyName("is_merge")]
+        public bool IsMerge { get; init; }
 
         /// <summary> 是否有踏频数据 </summary>
         [JsonPropertyName("has_cadence")]
@@ -75,24 +88,11 @@ public sealed record class ActivitiesData
         [JsonPropertyName("has_power")]
         public bool HasPower { get; init; }
 
-        /// <summary> 行者热度 <a href="https://www.imxingzhe.com/document/298">官方解释</a> </summary>
-        [JsonPropertyName("credits")]
-        public double? Credits { get; init; }
-
-        /// <summary> 平均速度 </summary>
-        [JsonPropertyName("avg_speed")]
-        [JsonConverter(typeof(KilometersPerHourToSpeedJsonConverter))]
-        public Speed AvgSpeed { get; init; }
-
-        /// <summary> 是否是合并活动 </summary>
-        [JsonPropertyName("is_merge")]
-        public bool IsMerge { get; init; }
-
         /// <summary> 是否有路段 </summary>
         [JsonPropertyName("is_segment")]
         public bool IsSegment { get; init; }
 
-        /// <summary> 城市 </summary>
+        /// <summary> 途径城市 </summary>
         [JsonPropertyName("cities")]
         public ImmutableArray<CityItem> Cities { get; init; } = [];
 

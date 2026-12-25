@@ -4,7 +4,10 @@ using ThabeSoft.XingZheClient.Primitives;
 
 namespace ThabeSoft.XingZheClient.Json.Converters;
 
-/// <summary> [ double, double ] -> GeoPoint </summary>
+
+/// <summary>
+/// 坐标点 <c>[longitude, latitude]</c> 或 <c>[latitude, longitude]</c>（由 <paramref name="longitudeFirst"/> 决定）→ <see cref="GeoPoint"/>
+/// </summary>
 internal abstract class GeoPointJsonConverter(bool longitudeFirst) : JsonConverter<GeoPoint>
 {
     public override GeoPoint Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
@@ -43,10 +46,14 @@ internal abstract class GeoPointJsonConverter(bool longitudeFirst) : JsonConvert
     }
 }
 
-/// <summary> [ Longitude, Latitude ] -> GeoPoint </summary>
+/// <summary>
+/// 坐标点 <c>[longitude, latitude]</c>（经度在前，如 <c>[116.40, 39.90]</c>）→ <see cref="GeoPoint"/>
+/// </summary>
 internal sealed class GeoPointLongitudeFirstJsonConverter() :
     GeoPointJsonConverter(longitudeFirst: true);
 
-/// <summary> [ Latitude, Longitude  ] -> GeoPoint </summary>
+/// <summary>
+/// 坐标点 <c>[latitude, longitude]</c>（纬度在前，如 <c>[39.90, 116.40]</c>）→ <see cref="GeoPoint"/>
+/// </summary>
 internal sealed class GeoPointLatitudeFirstJsonConverter() :
     GeoPointJsonConverter(longitudeFirst: false);

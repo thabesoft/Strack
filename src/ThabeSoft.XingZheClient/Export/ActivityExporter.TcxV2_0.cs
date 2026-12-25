@@ -88,9 +88,9 @@ internal sealed class TcxV2_0ActivityExporter : IActivityExporter
 
             new XElement(ns + "Activities",
                 new XElement(ns + "Activity",
-                    new XAttribute("Sport", FormatSportType(data.Workout.ActivityType)),
+                    new XAttribute("Sport", FormatSportType(data.Info.ActivityType)),
 
-                    new XElement(ns + "Id", FormatDateTime(data.Workout.StartTime)),
+                    new XElement(ns + "Id", FormatDateTime(data.Info.StartTime)),
 
                     new XElement(ns + "Lap",
                         from p in samples

@@ -12,97 +12,114 @@ namespace ThabeSoft.XingZheClient.Activities;
 /// </summary>
 public sealed record class ActivitySamplesData
 {
-    /// <summary> 时间戳 - 秒级 Unix 时间戳 </summary>
+    /// <summary>
+    /// 时间戳
+    /// </summary>
     [JsonPropertyName("timestamp")]
-    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<UnixSecondsToDateTimeOffsetJsonConverter, DateTimeOffset>))]
+    [JsonConverter(typeof(UnixSecondsArrayConverter))]
     public ImmutableArray<DateTimeOffset> Timestamp { get; init; } = [];
 
-    /// <summary> 速度 - 千米时 </summary>
+    /// <summary>
+    /// 速度
+    /// </summary>
     [JsonPropertyName("speed")]
-    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<KilometersPerHourToSpeedJsonConverter, Speed>))]
+    [JsonConverter(typeof(KilometersPerHourArrayConverter))]
     public ImmutableArray<Speed> Speed { get; init; } = [];
 
-    /// <summary> 距离 - 米 </summary>
+    /// <summary>
+    /// 距离
+    /// </summary>
     [JsonPropertyName("distance")]
-    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<MetersToLengthJsonConverter, Length>))]
+    [JsonConverter(typeof(MetersArrayConverter))]
     public ImmutableArray<Length> Distance { get; init; } = [];
 
 
-    #region --位置--
-
-    /// <summary> 海拔 - 米 </summary>
+    /// <summary>
+    /// 海拔
+    /// </summary>
     [JsonPropertyName("altitude")]
-    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<MetersToLengthJsonConverter, Length>))]
+    [JsonConverter(typeof(MetersArrayConverter))]
     public ImmutableArray<Length> Altitude { get; init; } = [];
 
-    /// <summary> 海拔 - 米 </summary>
+    /// <summary>
+    /// 坐标
+    /// </summary>
     [JsonPropertyName("location")]
-    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<GeoPointLongitudeFirstJsonConverter, GeoPoint>))]
+    [JsonConverter(typeof(GeoPointLongitudeFirstArrayConverter))]
     public ImmutableArray<GeoPoint> Location { get; init; } = [];
 
-    #endregion
 
-    #region --传感器--
 
-    /// <summary> 踏频 - 次/分 </summary>
+    /// <summary>
+    /// 踏频
+    /// </summary>
     [JsonPropertyName("cadence")]
-    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<BeatsPerMinuteToFrequencyJsonConverter, Frequency>))]
+    [JsonConverter(typeof(BeatsPerMinuteArrayConverter))]
     public ImmutableArray<Frequency> Cadence { get; init; } = [];
 
-    /// <summary> 心率 - 次/分 </summary>
+    /// <summary>
+    /// 心率
+    /// </summary>
     [JsonPropertyName("heartrate")]
-    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<BeatsPerMinuteToFrequencyJsonConverter, Frequency>))]
+    [JsonConverter(typeof(BeatsPerMinuteArrayConverter))]
     public ImmutableArray<Frequency> Heartrate { get; init; } = [];
 
-    /// <summary> 温度 - 摄氏度</summary>
+    /// <summary>
+    /// 温度
+    /// </summary>
     [JsonPropertyName("temperature")]
-    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<CelsiusToTemperatureJsonConverter, Temperature>))]
+    [JsonConverter(typeof(CelsiusArrayConverter))]
     public ImmutableArray<Temperature> Temperature { get; init; } = [];
 
-    #endregion
 
-    #region --功率--
 
-    /// <summary> 功率 - 瓦 </summary>
+    /// <summary>
+    /// 功率
     [JsonPropertyName("power")]
-    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<WattsToPowerJsonConverter, Power>))]
+    [JsonConverter(typeof(WattsArrayConverter))]
     public ImmutableArray<Power> Power { get; init; } = [];
 
-
-    /// <summary> 右平衡 - 百分比 </summary>
+    /// <summary>
+    /// 右平衡
+    /// </summary>
     [JsonPropertyName("right_balance")]
-    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<PercentageJsonConverter, Percentage>))]
+    [JsonConverter(typeof(PercentageArrayConverter))]
     public ImmutableArray<Percentage> RightBalance { get; init; } = [];
 
-    /// <summary> 右脚踏平滑度 - 百分比 </summary>
+    /// <summary>
+    /// 右脚踏平滑度
+    /// </summary>
     [JsonPropertyName("right_pedal_smoothness")]
-    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<PercentageJsonConverter, Percentage>))]
+    [JsonConverter(typeof(PercentageArrayConverter))]
     public ImmutableArray<Percentage> RightPedalSmoothness { get; init; } = [];
 
-    /// <summary> 右脚踏扭矩有效性 - 百分比 </summary>
+    /// <summary>
+    /// 右脚踏扭矩有效性
+    /// </summary>
     [JsonPropertyName("right_torque_effectiveness")]
-    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<PercentageJsonConverter, Percentage>))]
+    [JsonConverter(typeof(PercentageArrayConverter))]
     public ImmutableArray<Percentage> RightTorqueEffectiveness { get; init; } = [];
 
-
-
-    /// <summary> 左平衡 - 百分比 </summary>
+    /// <summary>
+    /// 左平衡
+    /// </summary>
     [JsonPropertyName("left_balance")]
-    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<PercentageJsonConverter, Percentage>))]
+    [JsonConverter(typeof(PercentageArrayConverter))]
     public ImmutableArray<Percentage> LeftBalance { get; init; } = [];
 
-    /// <summary> 左脚踏平滑度 - 百分比 </summary>
+    /// <summary>
+    /// 左脚踏平滑度
+    /// </summary>
     [JsonPropertyName("left_pedal_smoothness")]
-    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<PercentageJsonConverter, Percentage>))]
+    [JsonConverter(typeof(PercentageArrayConverter))]
     public ImmutableArray<Percentage> LeftPedalSmoothness { get; init; } = [];
 
-    /// <summary> 左脚踏扭矩有效性 - 百分比 </summary>
+    /// <summary>
+    /// 左脚踏扭矩有效性
+    /// </summary>
     [JsonPropertyName("left_torque_effectiveness")]
-    [JsonConverter(typeof(ArrayToImmutableArrayJsonConverter<PercentageJsonConverter, Percentage>))]
+    [JsonConverter(typeof(PercentageArrayConverter))]
     public ImmutableArray<Percentage> LeftTorqueEffectiveness { get; init; } = [];
-
-    #endregion
-
 
 
 

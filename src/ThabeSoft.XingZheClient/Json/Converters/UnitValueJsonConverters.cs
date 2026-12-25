@@ -6,113 +6,141 @@ namespace ThabeSoft.XingZheClient.Json.Converters;
 
 
 /// <summary>
-/// 带单位的值转换器
+/// Json 数值转换器
+/// <c>(<see cref="double"/>|<see cref="long"/>|"3.14"|"1234)</c> → <typeparamref name="TValue"/>
 /// </summary>
-/// <typeparam name="TUnit">单位类型</typeparam>
+/// <typeparam name="TValue">单位类型</typeparam>
 /// <param name="toUnit">转为带单位</param>
-/// <param name="toDouble">转为无单位</param>
-internal abstract class UnitValueJsonConverter<TUnit>(
-        Func<double, TUnit> toUnit,
-        Func<TUnit, double> toDouble
-    ) : JsonConverter<TUnit>
+/// <param name="toValue">转为无单位</param>
+internal abstract class NumberToValueJsonConverter<TValue>(
+        Func<double, TValue> toUnit,
+        Func<TValue, double> toValue
+    ) : JsonConverter<TValue>
 {
-    public override TUnit Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    public override TValue Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
-        return toUnit(GetValue(ref reader));
-
-        static double GetValue(ref Utf8JsonReader reader)
-        {
-            if (reader.TryGetDouble(out var @double)) return @double;
-            if (!reader.TryGetInt64(out var int64)) return int64;
-
-            if (double.TryParse(reader.GetString(), out @double)) return @double;
-            throw new JsonException("无效数值");
-        }
+        return toUnit(GetNumber(ref reader));
     }
-
-    public override void Write(Utf8JsonWriter writer, TUnit value, JsonSerializerOptions options)
+    public override void Write(Utf8JsonWriter writer, TValue value, JsonSerializerOptions options)
     {
-        writer.WriteNumberValue(toDouble(value));
+        writer.WriteNumberValue(toValue(value));
+    }
+    private static double GetNumber(ref Utf8JsonReader reader)
+    {
+        if (reader.TryGetDouble(out var @double)) return @double;
+        if (!reader.TryGetInt64(out var int64)) return int64;
+
+        if (double.TryParse(reader.GetString(), out @double)) return @double;
+        throw new JsonException("无效数值");
     }
 }
 
 
-/// <summary> m/s -> Speed </summary>
-internal sealed class MetersPerSecondToSpeedJsonConverter() : UnitValueJsonConverter<Speed>
+/// <summary>
+/// <c>3.5</c> m/s → <see cref="Speed"/> 
+/// </summary>
+internal sealed class MetersPerSecondConverter() : NumberToValueJsonConverter<Speed>
 (
     Speed.FromMetersPerSecond,
-    u => u.MetersPerSecond
+    toValue: static unit => unit.MetersPerSecond
 );
-
-/// <summary> km/h -> Speed </summary>
-internal sealed class KilometersPerHourToSpeedJsonConverter() : UnitValueJsonConverter<Speed>
+/// <summary>
+/// <c>36.0</c> km/h → <see cref="Speed"/>
+/// </summary>
+internal sealed class KilometersPerHourConverter() : NumberToValueJsonConverter<Speed>
 (
     Speed.FromKilometersPerHour,
-    u => u.KilometersPerHour
+    toValue: static unit => unit.KilometersPerHour
 );
 
 
-/// <summary> m -> Length </summary>
-internal sealed class MetersToLengthJsonConverter() : UnitValueJsonConverter<Length>
+/// <summary>
+/// <c>100.5</c> m → <see cref="Length"/>
+/// </summary>
+internal sealed class MetersConverter() : NumberToValueJsonConverter<Length>
 (
     Length.FromMeters,
-    u => u.Meters
+    toValue: static unit => unit.Meters
 );
 
-/// <summary> bpm -> Frequency </summary>
-internal sealed class BeatsPerMinuteToFrequencyJsonConverter() : UnitValueJsonConverter<Frequency>
+/// <summary>
+/// <c>250</c> kcal → <see cref="Energy"/>
+/// </summary>
+internal sealed class CaloriesConverter() : NumberToValueJsonConverter<Energy>
+(
+    Energy.FromCalories,
+    toValue: static unit => unit.Calories
+);
+
+/// <summary>
+/// <c>85</c> bpm → <see cref="Frequency"/>
+/// </summary>
+internal sealed class BeatsPerMinuteConverter() : NumberToValueJsonConverter<Frequency>
 (
     Frequency.FromBeatsPerMinute,
-    u => u.BeatsPerMinute
+    toValue: static unit => unit.BeatsPerMinute
 );
 
-/// <summary> ℃ -> Temperature </summary>
-internal sealed class CelsiusToTemperatureJsonConverter() : UnitValueJsonConverter<Temperature>
+/// <summary>
+/// <c>25.5</c> ℃ → <see cref="Temperature"/>
+/// </summary>
+internal sealed class CelsiusConverter() : NumberToValueJsonConverter<Temperature>
 (
     Temperature.FromCelsius,
-    u => u.Celsius
+    toValue: static unit => unit.Celsius
 );
 
-/// <summary> w -> Power </summary>
-internal sealed class WattsToPowerJsonConverter() : UnitValueJsonConverter<Power>
+/// <summary>
+/// <c>220</c> W → <see cref="Power"/>
+/// </summary>
+internal sealed class WattsConverter() : NumberToValueJsonConverter<Power>
 (
     Power.FromWatts,
-    u => u.Watts
+    toValue: static unit => unit.Watts
 );
 
-/// <summary> % -> Percentage </summary>
-internal sealed class PercentageJsonConverter() : UnitValueJsonConverter<Percentage>
+/// <summary>
+/// <c>0.55</c> % → <see cref="Percentage"/>
+/// </summary>
+internal sealed class PercentageConverter() : NumberToValueJsonConverter<Percentage>
 (
     Percentage.FromValue,
-    u => u.Value
+    toValue: static unit => unit.Value
 );
 
-/// <summary> kg -> Mass </summary>
-internal sealed class KilogramsToMassJsonConverter() : UnitValueJsonConverter<Mass>
+/// <summary>
+/// <c>65.5</c> kg → <see cref="Mass"/>
+/// </summary>
+internal sealed class KilogramsConverter() : NumberToValueJsonConverter<Mass>
 (
     Mass.FromKilograms,
-    u => u.Kilograms
+    toValue: static unit => unit.Kilograms
 );
 
 
-
-/// <summary> s -> TimeSpan </summary>
-internal sealed class SecondToTimeSpanJsonConverter() : UnitValueJsonConverter<TimeSpan>
+/// <summary>
+/// <c>3600</c> s → <see cref="TimeSpan"/>
+/// </summary>
+internal sealed class SecondsConverter() : NumberToValueJsonConverter<TimeSpan>
 (
     TimeSpan.FromSeconds,
-    u => u.TotalSeconds
+    toValue: static unit => unit.TotalSeconds
 );
 
-/// <summary> Unix ms -> DateTimeOffset </summary>
-internal sealed class UnixMillisecondsToDateTimeOffsetJsonConverter() : UnitValueJsonConverter<DateTimeOffset>
+/// <summary>
+/// <c>1798187941000</c> Unix ms → <see cref="DateTimeOffset"/>
+/// </summary>
+internal sealed class UnixMillisecondsConverter() : NumberToValueJsonConverter<DateTimeOffset>
 (
-    v => v.ToUnixTimeMilliseconds().ToDateTimeOffset(),
-    u => u.ToUnixTimeMilliseconds()
+    toUnit: static value => value.ToUnixTimeMilliseconds().ToDateTimeOffset(),
+    toValue: static unit => unit.ToUnixTimeMilliseconds()
 );
 
-/// <summary> Unix s -> DateTimeOffset </summary>
-internal sealed class UnixSecondsToDateTimeOffsetJsonConverter() : UnitValueJsonConverter<DateTimeOffset>
+/// <summary>
+/// <c>1798187941</c> Unix s → <see cref="DateTimeOffset"/>
+/// </summary>
+internal sealed class UnixSecondsConverter() : NumberToValueJsonConverter<DateTimeOffset>
 (
-    v => v.ToUnixTimeSeconds().ToDateTimeOffset(),
-    u => u.ToUnixTimeSeconds()
+    toUnit: static value => value.ToUnixTimeSeconds().ToDateTimeOffset(),
+    toValue: static unit => unit.ToUnixTimeSeconds()
 );

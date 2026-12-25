@@ -12,9 +12,9 @@ namespace ThabeSoft.XingZheClient.Activities;
 /// </summary>
 public sealed record class ActivityData
 {
-    /// <summary> 训练 </summary>
+    /// <summary> 活动信息 </summary>
     [JsonPropertyName("workout")]
-    public required WorkoutData Workout { get; init; }
+    public required InfoData Info { get; init; }
 
     /// <summary> 用户 </summary>
     [JsonPropertyName("user")]
@@ -22,7 +22,7 @@ public sealed record class ActivityData
 
     /// <summary> 路段(赛段) </summary>
     [JsonPropertyName("segments")]
-    public IReadOnlyList<SegmentDto>? Segments { get; init; }
+    public IReadOnlyList<SegmentData>? Segments { get; init; }
 
 
     /// <summary> 坡度 </summary>
@@ -37,28 +37,94 @@ public sealed record class ActivityData
     internal IReadOnlyList<JsonElement>? Pois { get; init; }
 
 
-    public sealed record class WorkoutData
+    /// <summary> 活动信息 </summary>
+    public sealed record class InfoData
     {
-        [JsonPropertyName("title")]
-        public required string Title { get; init; }
-
+        /// <summary> 活动 Id </summary>
         [JsonPropertyName("id")]
         public required long Id { get; init; }
 
+        /// <summary> 活动 Guid </summary>
+        [JsonPropertyName("uuid")]
+        public required Guid Uuid { get; init; }
+
+        /// <summary> 标题 </summary>
+        [JsonPropertyName("title")]
+        public required string Title { get; init; }
+
+        /// <summary> 活动类型 </summary>
         [JsonPropertyName("sport")]
         public required ActivityType ActivityType { get; init; }
 
-        [JsonPropertyName("sport_detail")]
-        public int? SportDetail { get; init; }
 
-        [JsonPropertyName("sport_editable")]
-        public bool SportEditable { get; init; }
+        /// <summary> 开始时间 </summary>
+        [JsonPropertyName("start_time")]
+        [JsonConverter(typeof(UnixMillisecondsConverter))]
+        public DateTimeOffset StartTime { get; init; }
 
-        [JsonPropertyName("map_hidden")]
-        public bool MapHidden { get; init; }
+        /// <summary> 结束时间 </summary>
+        [JsonPropertyName("end_time")]
+        [JsonConverter(typeof(UnixMillisecondsConverter))]
+        public DateTimeOffset EndTime { get; init; }
 
-        [JsonPropertyName("points_hidden")]
-        public bool PointsHidden { get; init; }
+        /// <summary> 上传时间 </summary>
+        [JsonPropertyName("upload_time")]
+        [JsonConverter(typeof(AsiaShanghaiToDateTimeOffsetConverter))]
+        public required DateTimeOffset UploadTime { get; init; }
+
+
+        /// <summary> 平均速度 </summary>
+        [JsonPropertyName("avg_speed")]
+        [JsonConverter(typeof(KilometersPerHourConverter))]
+        public required Speed AvgSpeed { get; init; }
+
+        /// <summary> 最快速度 </summary>
+        [JsonPropertyName("max_speed")]
+        [JsonConverter(typeof(KilometersPerHourConverter))]
+        public required Speed MaxSpeed { get; init; }
+
+
+        /// <summary> 爬升高度 </summary>
+        [JsonPropertyName("elevation_gain")]
+        [JsonConverter(typeof(MetersConverter))]
+        public Length ElevationGain { get; init; }
+
+        /// <summary> 下降高度 </summary>
+        [JsonPropertyName("elevation_loss")]
+        [JsonConverter(typeof(MetersConverter))]
+        public Length ElevationLoss { get; init; }
+
+
+        /// <summary> 持续时间 </summary>
+        [JsonPropertyName("duration")]
+        [JsonConverter(typeof(SecondsConverter))]
+        public required TimeSpan Duration { get; init; }
+
+        /// <summary> 持续距离 </summary>
+        [JsonPropertyName("distance")]
+        [JsonConverter(typeof(MetersConverter))]
+        public required Length DistanceMeters { get; init; }
+
+        /// <summary> 卡路里 </summary>
+        [JsonPropertyName("calories")]
+        [JsonConverter(typeof(CaloriesConverter))]
+        public required Energy Calories { get; init; }
+
+
+
+        /// <summary> 缩略图 </summary>
+        [JsonPropertyName("thumbnail")]
+        [JsonConverter(typeof(UrlToUriConverter))]
+        public required Uri Thumbnail { get; init; }
+
+        /// <summary> 行者热度 </summary>
+        [JsonPropertyName("credits")]
+        public double Credits { get; init; }
+
+        /// <summary> 采样点数量 </summary>
+        [JsonPropertyName("point_counts")]
+        public int SamplesCounts { get; init; }
+
 
         [JsonPropertyName("like_count")]
         public int LikeCount { get; init; }
@@ -66,69 +132,29 @@ public sealed record class ActivityData
         [JsonPropertyName("comment_count")]
         public int CommentCount { get; init; }
 
-        [JsonPropertyName("workout_id")]
-        public long WorkoutId { get; init; }
-
-        [JsonPropertyName("avg_speed")]
-        public double AvgSpeed { get; init; }
-
-        [JsonPropertyName("max_speed")]
-        public double MaxSpeed { get; init; }
-
-        [JsonPropertyName("hidden")]
-        public int Hidden { get; init; }
-
-        [JsonPropertyName("duration")]
-        public int DurationSeconds { get; init; }
-
-        [JsonPropertyName("is_valid")]
-        public int IsValid { get; init; }
-
         [JsonPropertyName("is_merge")]
         public bool IsMerge { get; init; }
 
-        [JsonPropertyName("calories")]
-        public long CaloriesRaw { get; init; }
+
+        /// <summary> 坡度信息 </summary>
+        [JsonPropertyName("grade_data")]
+        public GradeDataData? GradeData { get; init; }
 
 
-        [JsonPropertyName("start_time")]
-        [JsonConverter(typeof(UnixMillisecondsToDateTimeOffsetJsonConverter))]
-        public DateTimeOffset StartTime { get; init; }
-
-        [JsonPropertyName("end_time")]
-        [JsonConverter(typeof(UnixMillisecondsToDateTimeOffsetJsonConverter))]
-        public DateTimeOffset EndTime { get; init; }
 
 
-        [JsonPropertyName("upload_time")]
-        public string? UploadTime { get; init; }
-
-        [JsonPropertyName("distance")]
-        public double DistanceMeters { get; init; }
-
-        [JsonPropertyName("uuid")]
-        public required string Uuid { get; init; }
-
-        [JsonPropertyName("thumbnail")]
-        public string? Thumbnail { get; init; }
-
-        [JsonPropertyName("point_counts")]
-        public int PointCounts { get; init; }
-
-        [JsonPropertyName("elevation_gain")]
-        public double ElevationGainMeters { get; init; }
-
-        [JsonPropertyName("elevation_loss")]
-        public double ElevationLossMeters { get; init; }
 
         [JsonPropertyName("detail")]
-        public string? Detail { get; init; }
+        internal string? Detail { get; init; }
 
-        [JsonPropertyName("credits")]
-        public double Credits { get; init; }
+        [JsonPropertyName("hidden")]
+        internal int Hidden { get; init; }
 
-        [JsonPropertyName("credits_raw")]
-        public double CreditsRaw { get; init; }
+        [JsonPropertyName("is_valid")]
+        internal int IsValid { get; init; }
+
+
+
 
         [JsonPropertyName("cities")]
         public CitiesData? Cities { get; init; }
@@ -140,16 +166,19 @@ public sealed record class ActivityData
         public string? ThreedWorkout { get; init; }
 
         [JsonPropertyName("user")]
-        public long User { get; init; }
+        public long UserId { get; init; }
+
 
         [JsonPropertyName("loc_source")]
-        public int LocSource { get; init; }
+        internal int LocSource { get; init; }
 
         [JsonPropertyName("other_info")]
-        public JsonElement OtherInfo { get; init; }
+        internal JsonElement OtherInfo { get; init; }
 
-        [JsonPropertyName("grade_data")]
-        public GradeDataData? GradeData { get; init; }
+        [JsonPropertyName("credits_raw")]
+        internal double CreditsRaw { get; init; }
+
+
 
         [JsonPropertyName("equipment_info")]
         public IReadOnlyList<EquipmentInfoData>? EquipmentInfo { get; init; }
@@ -302,12 +331,30 @@ public sealed record class ActivityData
         public string? Vendor { get; init; }
 
 
-        public readonly record struct CitiesData
+        // 和Id相同
+        [JsonPropertyName("workout_id")]
+        internal long WorkoutId { get; init; }
+
+
+        [JsonPropertyName("sport_detail")]
+        internal int? SportDetail { get; init; }
+
+        [JsonPropertyName("sport_editable")]
+        internal bool SportEditable { get; init; }
+
+        [JsonPropertyName("map_hidden")]
+        internal bool MapHidden { get; init; }
+
+        [JsonPropertyName("points_hidden")]
+        internal bool PointsHidden { get; init; }
+
+
+        public sealed record class CitiesData
         {
             [JsonPropertyName("cities")]
-            public IReadOnlyList<int>? Cities { get; init; }
+            public ImmutableArray<int> CitieIds { get; init; } = [];
         }
-        public readonly record struct GradeDataData
+        public sealed record class GradeDataData
         {
             [JsonPropertyName("down_distance")]
             public double DownDistance { get; init; }
@@ -339,7 +386,7 @@ public sealed record class ActivityData
             [JsonPropertyName("min_altitude")]
             public double MinAltitude { get; init; }
         }
-        public readonly record struct EquipmentInfoData
+        public sealed record class EquipmentInfoData
         {
             [JsonPropertyName("product")]
             public int Product { get; init; }
@@ -374,7 +421,7 @@ public sealed record class ActivityData
             [JsonPropertyName("vendor")]
             public string? Vendor { get; init; }
         }
-        public readonly record struct WeatherData
+        public sealed record class WeatherData
         {
             [JsonPropertyName("min_temp")]
             public double MinTemp { get; init; }
@@ -386,6 +433,8 @@ public sealed record class ActivityData
             public double MaxTemp { get; init; }
         }
     }
+
+    /// <summary> 用户 </summary>
     public sealed record class UserData
     {
         /// <summary>  用户Id </summary>
@@ -398,7 +447,7 @@ public sealed record class ActivityData
 
         /// <summary>  头像 </summary>
         [JsonPropertyName("avatar")]
-        [JsonConverter(typeof(UriUrlJsonConverter))]
+        [JsonConverter(typeof(UrlToUriConverter))]
         public required Uri Avatar { get; init; }
 
         /// <summary> 勋章图标 </summary>
@@ -424,49 +473,49 @@ public sealed record class ActivityData
 
         /// <summary> Pro会员 开通时间 </summary>
         [JsonPropertyName("pro_stime")]
-        [JsonConverter(typeof(UnixMillisecondsToDateTimeOffsetJsonConverter))]
+        [JsonConverter(typeof(UnixMillisecondsConverter))]
         public required DateTimeOffset? ProStartTime { get; init; }
 
         /// <summary> Pro会员 到期时间 </summary>
         [JsonPropertyName("pro_etime")]
-        [JsonConverter(typeof(UnixMillisecondsToDateTimeOffsetJsonConverter))]
+        [JsonConverter(typeof(UnixMillisecondsConverter))]
         public DateTimeOffset? ProEndTime { get; init; }
 
 
         /// <summary> 阈值功率 </summary>
         [JsonPropertyName("ftp")]
-        [JsonConverter(typeof(WattsToPowerJsonConverter))]
+        [JsonConverter(typeof(WattsConverter))]
         public Power Ftp { get; init; }
 
         /// <summary> 阈值心率 </summary>
         [JsonPropertyName("lthr")]
-        [JsonConverter(typeof(BeatsPerMinuteToFrequencyJsonConverter))]
+        [JsonConverter(typeof(BeatsPerMinuteConverter))]
         public Frequency Lthr { get; init; }
 
         /// <summary> 最大心率 </summary>
         [JsonPropertyName("max_hr")]
-        [JsonConverter(typeof(BeatsPerMinuteToFrequencyJsonConverter))]
+        [JsonConverter(typeof(BeatsPerMinuteConverter))]
         public Frequency MaxHr { get; init; }
 
         /// <summary> 体重 </summary>
         [JsonPropertyName("weight")]
-        [JsonConverter(typeof(KilogramsToMassJsonConverter))]
+        [JsonConverter(typeof(KilogramsConverter))]
         public Mass Weight { get; init; }
 
 
         /// <summary> 踏频区间 </summary>
         [JsonPropertyName("segment_cadence")]
-        [JsonConverter(typeof(XingZheBmpBandsToImmutableArrayJsonConverter))]
+        [JsonConverter(typeof(XingZheBmpBandsConverter))]
         public ImmutableArray<Frequency> CadenceBands { get; init; } = [];
 
         /// <summary> 心率区间 </summary>
         [JsonPropertyName("segment_heart")]
-        [JsonConverter(typeof(XingZheBmpBandsToImmutableArrayJsonConverter))]
+        [JsonConverter(typeof(XingZheBmpBandsConverter))]
         public ImmutableArray<Frequency> HeartrateBands { get; init; } = [];
 
         /// <summary> 功率区间 </summary>
         [JsonPropertyName("segment_power")]
-        [JsonConverter(typeof(XingZheWattsBandsToImmutableArrayJsonConverter))]
+        [JsonConverter(typeof(XingZheWattsBandsConverter))]
         public ImmutableArray<Power> PowerBands { get; init; } = [];
 
 
@@ -489,7 +538,7 @@ public sealed record class ActivityData
 
             /// <summary> 图标网址 </summary>
             [JsonPropertyName("url")]
-            [JsonConverter(typeof(UriUrlJsonConverter))]
+            [JsonConverter(typeof(UrlToUriConverter))]
             public required Uri ImageUrl { get; init; }
 
             /// <summary> 等级 </summary>
@@ -497,33 +546,44 @@ public sealed record class ActivityData
             public required int Level { get; init; }
         }
     }
-    public readonly record struct SegmentDto
+
+    /// <summary> 赛段 </summary>
+    public sealed record class SegmentData
     {
+        /// <summary> 赛段 Id </summary>
         [JsonPropertyName("id")]
-        public long Id { get; init; }
+        public required long Id { get; init; }
 
+        /// <summary> 赛段标题 </summary>
         [JsonPropertyName("title")]
-        public string? Title { get; init; }
+        public required string Title { get; init; }
 
+        /// <summary> 活动 Id </summary>
         [JsonPropertyName("workout_id")]
-        public long WorkoutId { get; init; }
+        public required long ActivityId { get; init; }
 
+        /// <summary> 路书 Id </summary>
         [JsonPropertyName("lushu_id")]
-        public long LushuId { get; init; }
+        public required long RouteId { get; init; }
 
+        /// <summary> 用时 </summary>
         [JsonPropertyName("duration")]
-        public string? Duration { get; init; }
+        public required TimeSpan Duration { get; init; }
+
+        /// <summary> 排名 </summary>
+        [JsonPropertyName("rank")]
+        public required int Rank { get; init; }
+
+        /// <summary> 是否是最佳成绩 </summary>
+        [JsonPropertyName("is_pb")]
+        public required bool IsPersonalBest { get; init; }
+
+
 
         [JsonPropertyName("start")]
-        public int Start { get; init; }
+        internal int Start { get; init; }
 
         [JsonPropertyName("end")]
-        public int End { get; init; }
-
-        [JsonPropertyName("rank")]
-        public int Rank { get; init; }
-
-        [JsonPropertyName("is_pb")]
-        public bool IsPb { get; init; }
+        internal int End { get; init; }
     }
 }
