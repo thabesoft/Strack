@@ -35,21 +35,20 @@ public static class ActivityExporterExtensions
         /// 导出到文件
         /// </summary>
         /// <param name="directory">目录</param>
-        /// <param name="name">名称, 无需扩展名</param>
+        /// <param name="fileName">名称, 无需扩展名</param>
         /// <param name="data">导出数据</param>
         public async Task ExportToFileAsync(
-            string directory,
-            string name,
             ExportData data,
+            string fileName,
+            string? directory = null,
             bool overwrite = false,
             CancellationToken cancellationToken = default)
         {
             if (!string.IsNullOrWhiteSpace(directory))
                 Directory.CreateDirectory(directory);
 
-            var safeName = SanitizeFileName(name);
-            var fileName = $"{safeName}.{exporter.FormatExtension}";
-            var fullPath = Path.Combine(directory, fileName);
+            var safeName = SanitizeFileName(fileName);
+            var fullPath = Path.Combine(directory ?? string.Empty, $"{safeName}.{exporter.FormatExtension}");
             var mode = overwrite ? FileMode.Create : FileMode.CreateNew;
 
             await using var fs = new FileStream(
@@ -67,7 +66,7 @@ public static class ActivityExporterExtensions
         /// 导出到字符串
         /// </summary>
         /// <param name="data">导出数据</param>
-        public async Task<string> ExportToStringAsync(
+        public async Task<string> ExportToTextAsync(
             ExportData data,
             CancellationToken cancellationToken = default)
         {

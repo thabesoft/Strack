@@ -1,5 +1,5 @@
 ﻿using System.Collections.Concurrent;
-using ThabeSoft.Strack.XingZhe;
+using ThabeSoft.Strack.Sources.XingZhe;
 
 namespace ThabeSoft.Strack.Repositories.InMemory;
 
@@ -7,7 +7,7 @@ internal sealed class InMemoryXingZheSourceRepository : IXingZheSourceRepository
 {
     private readonly ConcurrentDictionary<(XingZheUserId, XingZheActivityId), XingZheSource> _xingzhe = [];
 
-    public ValueTask<XingZheSource> GetAsync(
+    public ValueTask<XingZheSource> GetOrCreate(
         XingZheUserId userId,
         XingZheActivityId activityId,
         CancellationToken cancellationToken = default)

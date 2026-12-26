@@ -1,4 +1,6 @@
-﻿namespace ThabeSoft.Strack.XingZhe.Converters;
+﻿using ThabeSoft.Strack.Sources.XingZhe;
+
+namespace ThabeSoft.Strack.XingZhe.Converters;
 
 
 /// <summary>

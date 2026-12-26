@@ -1,23 +1,18 @@
 ﻿using System.Collections.Immutable;
 using ThabeSoft.Strack.Activities;
 using ThabeSoft.Strack.Import;
-using ThabeSoft.Strack.Samples;
+using ThabeSoft.Strack.Import.XingZhe;
 using ThabeSoft.Strack.Sources;
 using ThabeSoft.Strack.XingZhe.Models;
 
 namespace ThabeSoft.Strack.XingZhe;
 
 
-internal sealed class XingZheImporter(
-        XingZheClient client,
-        IXingZheSourceRepository xingZheSourceProvider,
-        IActivityRepository activityRepository,
-        ISampleRepository sampleRepository
-    ) : IImporter
+internal sealed class XingZheImporter(XingZheClient client) : IImporter
 {
     public SourceType Source { get; } = SourceType.XingZhe;
 
-    public async ValueTask<ImportResult> ImportAsync(
+    public async Task<ImportResult> ImportAsync(
         IImportQuery query,
         CancellationToken cancellationToken = default)
     {
@@ -29,31 +24,15 @@ internal sealed class XingZheImporter(
         if (!activityResponse.IsSuccess)
             throw new InvalidProgramException($"行者活动信息请求失败: {activityResponse.Message}");
 
-        // 加载来源实体
-        var xingzheUserId = XingZheUserId.From(activityResponse.Data.Info.UserId.Value);
-        var xingzheActivityId = XingZheActivityId.From(activityResponse.Data.Info.Id.Value);
-        var xingzheSource = await xingZheSourceProvider.GetAsync(xingzheUserId, xingzheActivityId, cancellationToken);
-
-        // 加载活动实体
-        var activity = await activityRepository.GetBySourceAsync(xingzheSource.Id, cancellationToken);
-        // 更新实体信息
-        var updateActivity = activity with
-        {
-            Title = activityResponse.Data.Info.Title,
-            StartTime = activityResponse.Data.Info.StartTime,
-            EndTime = activityResponse.Data.Info.EndTime
-        };
-        if (activity != updateActivity)
-            await activityRepository.SaveAsync(updateActivity, cancellationToken);
-
-
         // 请求采样信息
         var samplesResponse = await client.GetActivitySamplesAsync(xingZhe.ActivityId.Value, cancellationToken);
         if (!samplesResponse.IsSuccess)
             throw new InvalidProgramException($"行者活动采样请求失败: {activityResponse.Message}");
-        // 储存采样信息
-        var samples = GetSamples(updateActivity.Id, samplesResponse.Data);
-        await sampleRepository.SetRangeAsync(samples, cancellationToken);
+
+
+        // 数据转换
+        var activity = ToImportedActivity(activityResponse.Data);
+        var samples = ToImportedSample(samplesResponse.Data);
 
         return new()
         {
@@ -63,19 +42,37 @@ internal sealed class XingZheImporter(
     }
 
 
-    private static ImmutableArray<Sample> GetSamples(ActivityId activityId, ActivitySamplesData data)
+    private static ImportedActivity ToImportedActivity(ActivityData data)
     {
-        var builder = ImmutableArray.CreateBuilder<Sample>();
+        return new()
+        {
+            Source = new ImportXingZheSource()
+            {
+                ActivityId = data.Info.Id,
+                UserId = data.Info.UserId
+            },
+            Title = data.Info.Title,
+            StartTime = data.Info.StartTime,
+            EndTime = data.Info.EndTime,
+            Type = data.Info.Type switch
+            {
+                XingZheActivityType.Running => ActivityType.Running,
+                XingZheActivityType.Cycling => ActivityType.Biking,
+                _ => ActivityType.Unknown
+            }
+        };
+    }
+    private static ImmutableArray<ImportedSample> ToImportedSample(ActivitySamplesData data)
+    {
+        var builder = ImmutableArray.CreateBuilder<ImportedSample>();
 
         for (int index = 0; index < data.Timestamp.Length; index++)
         {
-            var sample = new Sample()
+            var sample = new ImportedSample()
             {
-                Id = SampleId.Create(),
-                ActivityId = activityId,
                 Timestamp = data.Timestamp[index],
 
-
+                // 属性
                 Speed = ElementAtOrNull(data.Speed, index),
                 Distance = ElementAtOrNull(data.Distance, index),
                 Location = ElementAtOrNull(data.Location, index),
@@ -92,13 +89,14 @@ internal sealed class XingZheImporter(
         }
 
         return builder.ToImmutableArray();
-    }
 
-    private static T? ElementAtOrNull<T>(IReadOnlyList<T> values, int index)
-    {
-        if (values is null || (uint)index >= (uint)values.Count)
-            return default;
 
-        return values[index];
+        static T? ElementAtOrNull<T>(IReadOnlyList<T> values, int index)
+        {
+            if (values is null || (uint)index >= (uint)values.Count)
+                return default;
+
+            return values[index];
+        }
     }
 }

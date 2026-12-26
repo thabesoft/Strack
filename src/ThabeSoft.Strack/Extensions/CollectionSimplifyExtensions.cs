@@ -3,7 +3,7 @@
 namespace ThabeSoft.Strack.Extensions;
 
 
-public static class CollectionSimplifyExtensions
+internal static class CollectionSimplifyExtensions
 {
     extension<T>(IReadOnlyList<T> values)
     {
