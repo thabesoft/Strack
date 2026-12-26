@@ -20,9 +20,6 @@
 	<ItemGroup>
 		<InternalsVisibleTo Include="ThabeSoft.Strack.UnitTests" />
 	</ItemGroup>
-	<ItemGroup>
-	  <ProjectReference Include="..\ThabeSoft.Primitives\ThabeSoft.Primitives.csproj" />
-	</ItemGroup>
 
 	<!--调试文件-->
 	<PropertyGroup Condition="'$(Configuration)'=='Release'">

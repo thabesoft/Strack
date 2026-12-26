@@ -1,11 +1,11 @@
 <Solution>
   <Folder Name="/Core/">
-    <Project Path="src/ThabeSoft.Primitives/ThabeSoft.Primitives.csproj" />
     <Project Path="src/ThabeSoft.Strack.Abstractions/ThabeSoft.Strack.Abstractions.csproj" Id="f64f5afd-40bc-4df3-8ed3-071cf1a6402e" />
+    <Project Path="src/ThabeSoft.Strack.Hosting/ThabeSoft.Strack.Hosting.csproj" Id="da2bbf52-7d43-41ba-8e3c-c2c309d11c02" />
     <Project Path="src/ThabeSoft.Strack/ThabeSoft.Strack.csproj" Id="c6d388b5-ff8f-4781-8ab0-32d56584f196" />
   </Folder>
-  <Folder Name="/External/">
-    <Project Path="src/ThabeSoft.XingZheClient/ThabeSoft.XingZheClient.csproj" />
+  <Folder Name="/Modules/">
+    <Project Path="src/ThabeSoft.Strack.XingZhe/ThabeSoft.Strack.XingZhe.csproj" />
   </Folder>
   <Folder Name="/Tests/">
     <Project Path="tests/ThabeSoft.Strack.IntegrationTests/ThabeSoft.Strack.IntegrationTests.csproj" />

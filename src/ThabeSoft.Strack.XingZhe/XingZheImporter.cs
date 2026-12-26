@@ -1,28 +1,21 @@
 ﻿using System.Collections.Immutable;
 using ThabeSoft.Strack.Activities;
-using ThabeSoft.Strack.Extensions;
+using ThabeSoft.Strack.Import;
 using ThabeSoft.Strack.Samples;
 using ThabeSoft.Strack.Sources;
-using ThabeSoft.Strack.XingZhe;
-using ThabeSoft.XingZheClient;
-using ThabeSoft.XingZheClient.Activities;
+using ThabeSoft.Strack.XingZhe.Models;
 
-namespace ThabeSoft.Strack.Import;
+namespace ThabeSoft.Strack.XingZhe;
 
 
 internal sealed class XingZheImporter(
-        IXingZheClient client,
+        XingZheClient client,
         IXingZheSourceRepository xingZheSourceProvider,
         IActivityRepository activityRepository,
         ISampleRepository sampleRepository
     ) : IImporter
 {
     public SourceType Source { get; } = SourceType.XingZhe;
-
-    public bool CanImport(IImportQuery query)
-    {
-        return query is XingZheImportQuery;
-    }
 
     public async ValueTask<ImportResult> ImportAsync(
         IImportQuery query,
@@ -37,7 +30,7 @@ internal sealed class XingZheImporter(
             throw new InvalidProgramException($"行者活动信息请求失败: {activityResponse.Message}");
 
         // 加载来源实体
-        var xingzheUserId = XingZheUserId.From(activityResponse.Data.User.Id.Value);
+        var xingzheUserId = XingZheUserId.From(activityResponse.Data.Info.UserId.Value);
         var xingzheActivityId = XingZheActivityId.From(activityResponse.Data.Info.Id.Value);
         var xingzheSource = await xingZheSourceProvider.GetAsync(xingzheUserId, xingzheActivityId, cancellationToken);
 
@@ -62,7 +55,6 @@ internal sealed class XingZheImporter(
         var samples = GetSamples(updateActivity.Id, samplesResponse.Data);
         await sampleRepository.SetRangeAsync(samples, cancellationToken);
 
-
         return new()
         {
             Activity = activity,
@@ -71,7 +63,7 @@ internal sealed class XingZheImporter(
     }
 
 
-    private static ImmutableArray<Sample> GetSamples(Activities.ActivityId activityId, ActivitySamplesData data)
+    private static ImmutableArray<Sample> GetSamples(ActivityId activityId, ActivitySamplesData data)
     {
         var builder = ImmutableArray.CreateBuilder<Sample>();
 
@@ -84,16 +76,16 @@ internal sealed class XingZheImporter(
                 Timestamp = data.Timestamp[index],
 
 
-                Speed = data.Speed.ElementAtOrNull(index),
-                Distance = data.Distance.ElementAtOrNull(index),
-                Location = data.Location.ElementAtOrNull(index),
-                Altitude = data.Altitude.ElementAtOrNull(index),
+                Speed = ElementAtOrNull(data.Speed, index),
+                Distance = ElementAtOrNull(data.Distance, index),
+                Location = ElementAtOrNull(data.Location, index),
+                Altitude = ElementAtOrNull(data.Altitude, index),
 
                 // 传感器
-                Temperature = data.Temperature.ElementAtOrNull(index),
-                Heartrate = data.Heartrate.ElementAtOrNull(index),
-                Cadence = data.Cadence.ElementAtOrNull(index),
-                Power = data.Power.ElementAtOrNull(index)
+                Temperature = ElementAtOrNull(data.Temperature, index),
+                Heartrate = ElementAtOrNull(data.Heartrate, index),
+                Cadence = ElementAtOrNull(data.Cadence, index),
+                Power = ElementAtOrNull(data.Power, index)
             };
 
             builder.Add(sample);
@@ -102,5 +94,11 @@ internal sealed class XingZheImporter(
         return builder.ToImmutableArray();
     }
 
+    private static T? ElementAtOrNull<T>(IReadOnlyList<T> values, int index)
+    {
+        if (values is null || (uint)index >= (uint)values.Count)
+            return default;
 
+        return values[index];
+    }
 }

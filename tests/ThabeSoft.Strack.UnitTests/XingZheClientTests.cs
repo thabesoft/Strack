@@ -1,6 +1,7 @@
 ﻿using System.Net;
 using System.Text;
-using ThabeSoft.XingZheClient.Activities;
+using ThabeSoft.Strack.XingZhe;
+using ThabeSoft.Strack.XingZhe.Models;
 
 namespace ThabeSoft.Strack.UnitTests;
 
@@ -228,7 +229,7 @@ public class XingZheClientTests
             }
             """)
             .BuildHttpClient();
-        var xingZheHttpClient = new XingZheClient.XingZheClient(httpClient);
+        var xingZheHttpClient = new XingZheClient(httpClient);
 
         var response = await xingZheHttpClient.GetActivitiesAsync(
             ActivitiesQuery.From(),
@@ -414,7 +415,7 @@ public class XingZheClientTests
             }
             """)
             .BuildHttpClient();
-        var xingZheHttpClient = new XingZheClient.XingZheClient(httpClient);
+        var xingZheHttpClient = new XingZheClient(httpClient);
 
         var result = await xingZheHttpClient.GetActivityAsync(
             ActivityQuery.From(0),
@@ -450,7 +451,7 @@ public class XingZheClientTests
             }
             """)
             .BuildHttpClient();
-        var xingZheHttpClient = new XingZheClient.XingZheClient(httpClient);
+        var xingZheHttpClient = new XingZheClient(httpClient);
 
         var response = await xingZheHttpClient.GetActivitySamplesAsync(
             0,

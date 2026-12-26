@@ -5,10 +5,5 @@
 		<IsAotCompatible>true</IsAotCompatible>
 		<IsTrimmable>true</IsTrimmable>
 	</PropertyGroup>
-
-	<!--依赖项目-->
-	<ItemGroup>
-		<ProjectReference Include="..\ThabeSoft.Primitives\ThabeSoft.Primitives.csproj" />
-	</ItemGroup>
-
+	
 </Project>

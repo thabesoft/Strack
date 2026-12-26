@@ -11,14 +11,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\src\ThabeSoft.Strack\ThabeSoft.Strack.csproj" />
-		<ProjectReference Include="..\..\src\ThabeSoft.XingZheClient\ThabeSoft.XingZheClient.csproj" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<None Update="appsettings.Tests.json">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</None>
+		<ProjectReference Include="..\..\src\ThabeSoft.Strack.Hosting\ThabeSoft.Strack.Hosting.csproj" />
 	</ItemGroup>
 
 </Project>

@@ -1,64 +1,29 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using ThabeSoft.Strack.Hosting;
 
 namespace ThabeSoft.Strack.IntegrationTests.Internals;
 
 
-internal static class TestService
+internal class TestService
 {
-    public static TService Get<TService>() where TService : class =>
-       TestHost.Default.Services.GetRequiredService<TService>();
-}
+    private static readonly IHost _host;
 
-
-internal sealed class TestHost : IDisposable
-{
-    public static TestHost Default { get; } = CreateAsync(true, CancellationToken.None)
-        .GetAwaiter()
-        .GetResult();
-    public static Task<TestHost> CreateAsync(CancellationToken cancellationToken = default) => CreateAsync(false, cancellationToken);
-
-
-    private readonly IHost _host;
-    private readonly bool _isDefault;
-
-    private TestHost(IHost host, bool isDefault) =>
-        (_host, _isDefault) = (host, isDefault);
-
-    public IServiceProvider Services => _host.Services;
-
-
-    private static async Task<TestHost> CreateAsync(
-            bool isDefault,
-            CancellationToken cancellationToken)
+    static TestService()
     {
-        var host = Host.CreateDefaultBuilder()
-           .UseEnvironment("Tests")
-           .ConfigureAppConfiguration((_, config) => config
-               .AddUserSecrets<XingZheClientTests>(optional: false, reloadOnChange: false)
-           )
-           .ConfigureServices(services => services
-                .AddStrack()
-                .AddXingZheClient()
+        _host = StackApplication.CreateBuilder()
+            .ConfigureAppConfiguration((_, config) => config
+               .AddUserSecrets<TestService>(optional: false, reloadOnChange: false)
+            )
+            .ConfigureServices(x => x
                 .AddOptions<TestOptions>().BindConfiguration(TestOptions.SelectionPath)
-           )
-           .Build();
+            )
+            .Build();
 
-        try
-        {
-            await host.StartAsync(cancellationToken);
-            return new(host, isDefault);
-        }
-        catch
-        {
-            host.Dispose();
-            throw;
-        }
+        _host.Start();
     }
 
-    public void Dispose()
-    {
-        if (!_isDefault) _host.Dispose();
-    }
+    public static TService Get<TService>() where TService : class =>
+       _host.Services.GetRequiredService<TService>();
 }

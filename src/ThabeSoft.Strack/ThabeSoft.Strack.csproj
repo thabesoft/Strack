@@ -8,7 +8,6 @@
 	<!--依赖项目-->
 	<ItemGroup>
 		<ProjectReference Include="..\ThabeSoft.Strack.Abstractions\ThabeSoft.Strack.Abstractions.csproj" />
-		<ProjectReference Include="..\ThabeSoft.XingZheClient\ThabeSoft.XingZheClient.csproj" />
 	</ItemGroup>
 
 	<!--依赖包-->

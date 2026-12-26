@@ -20,7 +20,6 @@ public static class StrackDependencyInjectionExtensions
         {
             // 导入
             descriptors.TryAddSingleton<IImporterProvider, ImporterProvider>();
-            descriptors.TryAddSingleton<IImporter, XingZheImporter>();
 
             // 导出
             descriptors.TryAddSingleton<IExporterProvider, ExporterProvider>();
