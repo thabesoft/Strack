@@ -7,6 +7,11 @@
 public enum ActivityType
 {
     /// <summary>
+    /// 未知
+    /// </summary>
+    Unknown,
+
+    /// <summary>
     /// 骑自行车
     /// </summary>
     Biking,

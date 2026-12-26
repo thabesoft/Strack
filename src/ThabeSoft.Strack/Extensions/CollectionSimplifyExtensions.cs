@@ -1,4 +1,4 @@
-﻿using ThabeSoft.Primitives.Units;
+﻿using ThabeSoft.Strack.Units;
 
 namespace ThabeSoft.Strack.Extensions;
 
@@ -139,10 +139,10 @@ public static class CollectionSimplifyExtensions
         {
             // 以 a 为原点做局部平面投影：纬度方向 1° ≈ 111_320 m，经度方向乘 cos(lat)
             double latRad = a.Latitude * Math.PI / 180.0;
-            double mPerLat = 111_320.0;
+            const double mPerLat = 111_320.0;
             double mPerLon = 111_320.0 * Math.Cos(latRad);
 
-            double ax = 0, ay = 0;
+            const double ax = 0, ay = 0;
             double bx = (b.Longitude - a.Longitude) * mPerLon;
             double by = (b.Latitude - a.Latitude) * mPerLat;
             double px = (p.Longitude - a.Longitude) * mPerLon;

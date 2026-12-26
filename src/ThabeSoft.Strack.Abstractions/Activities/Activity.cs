@@ -21,8 +21,7 @@ public sealed record class Activity
     /// <summary>
     /// 标题
     /// </summary>
-    public string? Title { get; init; }
-
+    public required string Title { get; init; }
     /// <summary>
     /// 类型
     /// </summary>

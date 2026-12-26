@@ -18,7 +18,8 @@ internal sealed class InMemoryActivityRepository : IActivityRepository
             activity = new Activity()
             {
                 Id = ActivityId.Create(),
-                SourceId = sourceId
+                SourceId = sourceId,
+                Title = "未命名活动"
             };
             _items[activity.Id] = activity;
         }

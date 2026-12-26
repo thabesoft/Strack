@@ -1,6 +1,6 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
-using ThabeSoft.Primitives.Units;
+using ThabeSoft.Strack.Units;
 
 namespace ThabeSoft.Strack.XingZhe.Converters;
 

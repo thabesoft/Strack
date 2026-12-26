@@ -1,5 +1,5 @@
-﻿using ThabeSoft.Primitives;
-using ThabeSoft.Strack.Activities;
+﻿using ThabeSoft.Strack.Activities;
+using ThabeSoft.Strack.Internals;
 
 namespace ThabeSoft.Strack.Laps;
 

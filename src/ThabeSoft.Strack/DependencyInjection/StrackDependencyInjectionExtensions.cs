@@ -24,7 +24,6 @@ public static class StrackDependencyInjectionExtensions
             // 导出
             descriptors.TryAddSingleton<IExporterProvider, ExporterProvider>();
             descriptors.TryAddSingleton<IExporter, GpxV1_1Exporter>();
-            descriptors.TryAddSingleton<IExporter, TcxV2_0Exporter>();
 
             // 仓储
             descriptors.AddInMemoryRepositories();

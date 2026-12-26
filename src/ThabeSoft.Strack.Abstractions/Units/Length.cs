@@ -1,6 +1,6 @@
 ﻿using System.Numerics;
 
-namespace ThabeSoft.Primitives.Units;
+namespace ThabeSoft.Strack.Units;
 
 
 /// <summary>

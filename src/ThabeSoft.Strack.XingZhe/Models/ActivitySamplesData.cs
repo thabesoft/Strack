@@ -1,6 +1,6 @@
 ﻿using System.Collections.Immutable;
 using System.Text.Json.Serialization;
-using ThabeSoft.Primitives.Units;
+using ThabeSoft.Strack.Units;
 using ThabeSoft.Strack.XingZhe.Converters;
 
 namespace ThabeSoft.Strack.XingZhe.Models;
@@ -22,7 +22,7 @@ internal sealed record class ActivitySamplesData
     /// 速度
     /// </summary>
     [JsonPropertyName("speed")]
-    [JsonConverter(typeof(KilometersPerHourArrayConverter))]
+    [JsonConverter(typeof(MetersPerSecondArrayConverter))]
     public ImmutableArray<Speed> Speed { get; init; } = [];
 
     /// <summary>

@@ -1,21 +1,22 @@
-﻿using ThabeSoft.Primitives.Units;
+﻿using System.Collections.Immutable;
+using ThabeSoft.Strack.Units;
 
 namespace ThabeSoft.Strack.XingZhe.Converters;
 
 
 /// <summary>
-/// <c>36.0</c> km/h → <see cref="Speed"/>
+/// <c>10</c> m/s → <see cref="Speed"/>
 /// </summary>
-internal sealed class KilometersPerHourConverter() : NumberToValueJsonConverter<Speed>
+internal sealed class MetersPerSecondConverter() : NumberToValueJsonConverter<Speed>
 (
-    Speed.FromKilometersPerHour,
-    toNumber: static unit => unit.KilometersPerHour
+    Speed.FromMetersPerSecond,
+    toNumber: static unit => unit.MetersPerSecond
 );
 /// <summary>
 /// <c>[36.0, 40.2, 28.5]</c> → <see cref="ImmutableArray"/>&lt;<see cref="Speed"/>&gt;
 /// </summary>
-internal sealed class KilometersPerHourArrayConverter :
-    ArrayToImmutableArrayJsonConverter<KilometersPerHourConverter, Speed>;
+internal sealed class MetersPerSecondArrayConverter :
+    ArrayToImmutableArrayJsonConverter<MetersPerSecondConverter, Speed>;
 
 
 /// <summary>

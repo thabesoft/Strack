@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.Options;
 using System.ComponentModel.DataAnnotations;
-using ThabeSoft.Strack.Options;
 
 namespace ThabeSoft.Strack.XingZhe;
 

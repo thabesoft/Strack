@@ -1,4 +1,4 @@
-﻿namespace ThabeSoft.Strack.Options;
+﻿namespace ThabeSoft.Strack;
 
 public sealed class StrackOptions
 {

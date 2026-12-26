@@ -1,4 +1,6 @@
-﻿namespace ThabeSoft.Primitives.Units;
+﻿using ThabeSoft.Strack.Internals;
+
+namespace ThabeSoft.Strack.Units;
 
 
 /// <summary>
