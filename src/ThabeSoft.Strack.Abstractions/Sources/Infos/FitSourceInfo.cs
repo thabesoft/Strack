@@ -3,7 +3,7 @@
 namespace ThabeSoft.Strack.Sources.Infos;
 
 
-internal sealed record class FitSourceInfo : SourceInfo
+public sealed record class FitSourceInfo : SourceInfo
 {
     public required Base64String Hash
     {

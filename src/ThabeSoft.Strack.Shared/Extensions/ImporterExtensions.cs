@@ -14,7 +14,7 @@ public static class ImporterExtensions
         /// <param name="cancellationToken"></param>
         /// <returns></returns>
         /// <exception cref="NotSupportedException"></exception>
-        public Task<Content> ReadAsync(
+        public Task<Content> GetAsync(
             IQuery location,
             CancellationToken cancellationToken = default)
         {

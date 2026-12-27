@@ -1,4 +1,5 @@
-﻿using ThabeSoft.Strack.Contents;
+﻿using Microsoft.Extensions.DependencyInjection;
+using ThabeSoft.Strack.Contents;
 using ThabeSoft.Strack.IGPSport;
 using ThabeSoft.Strack.Shared.Extensions;
 using ThabeSoft.Strack.Sources.Infos;
@@ -8,7 +9,7 @@ namespace ThabeSoft.Strack.IGPSport;
 
 internal sealed class IGPSportContentProvider(
         IGPSportClient client,
-        IEnumerable<IContentProvider> contentProviders
+        IServiceProvider serviceProvider
     ) : IContentProvider
 {
     public bool CanHandle(IQuery location)
@@ -40,6 +41,8 @@ internal sealed class IGPSportContentProvider(
                 UserId = activityResponse.Data.UserId
             }
         };
-        return await contentProviders.ReadAsync(fitSourceLocation, cancellationToken);
+        return await serviceProvider
+            .GetServices<IContentProvider>()
+            .GetAsync(query, cancellationToken);
     }
 }

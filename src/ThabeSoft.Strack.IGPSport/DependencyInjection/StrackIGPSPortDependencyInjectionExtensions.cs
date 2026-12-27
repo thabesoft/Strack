@@ -45,7 +45,7 @@ public static class StrackIGPSPortDependencyInjectionExtensions
                 });
 
             descriptors.TryAddTransient<IGPSportClient>();
-            descriptors.TryAddSingleton<IContentProvider, IGPSportContentProvider>();
+            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IContentProvider, IGPSportContentProvider>());
 
             return descriptors;
         }

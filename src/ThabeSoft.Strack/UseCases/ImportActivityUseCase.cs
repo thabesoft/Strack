@@ -2,6 +2,7 @@
 using ThabeSoft.Strack.Activities;
 using ThabeSoft.Strack.Contents;
 using ThabeSoft.Strack.Samples;
+using ThabeSoft.Strack.Shared.Extensions;
 using ThabeSoft.Strack.Sources;
 using ThabeSoft.Strack.Sources.Infos;
 
@@ -68,11 +69,8 @@ public sealed class ImportActivityUseCase(
         IQuery query,
         CancellationToken cancellationToken = default)
     {
-        var provider = contentProviders
-            .FirstOrDefault(x => x.CanHandle(query))
-            ?? throw new InvalidOperationException($"无法获取内容: {query}");
-
-        var content = await provider.GetAsync(query, cancellationToken);
+        var content = await contentProviders
+            .GetAsync(query, cancellationToken);
 
         return await ImportAsync(content, cancellationToken);
     }

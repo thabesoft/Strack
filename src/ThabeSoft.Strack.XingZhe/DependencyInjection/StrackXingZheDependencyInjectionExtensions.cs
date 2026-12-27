@@ -45,7 +45,7 @@ public static class StrackXingZheDependencyInjectionExtensions
                 });
 
             descriptors.TryAddTransient<XingZheClient>();
-            descriptors.TryAddSingleton<IContentProvider, XingZheContentProvider>();
+            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IContentProvider, XingZheContentProvider>());
 
             return descriptors;
         }

@@ -1,15 +1,15 @@
 ﻿using System.Collections.Concurrent;
-using System.Security.Cryptography;
 using ThabeSoft.Strack.Sources;
 using ThabeSoft.Strack.Sources.Infos;
 
 namespace ThabeSoft.Strack.Repositories.InMemory;
 
 
-internal sealed class InMemorySourceRepository : ISourceRepository
+internal sealed class InMemorySourceRepository(
+        IEnumerable<ISourceCreationStrategy> creationStrategies
+    ) : ISourceRepository, IInMemorySourceRepositoryAccessor
 {
     private readonly ConcurrentDictionary<SourceId, Source> _sources = [];
-    private readonly ConcurrentDictionary<XingZheSourceInfo, Source> _xingzhe = [];
 
     public ValueTask<Source> GetByIdAsync(
         SourceId id,
@@ -22,15 +22,62 @@ internal sealed class InMemorySourceRepository : ISourceRepository
     }
 
     public ValueTask<Source> GetOrCreateAsync(
-        XingZheSourceInfo info,
+        SourceInfo info,
         CancellationToken cancellationToken = default)
     {
-        if (_xingzhe.TryGetValue(info, out var source))
+        var sourceCreation = creationStrategies
+            .FirstOrDefault(x => x.CanHandle(info))
+            ?? throw new NotSupportedException($"不支持创建的来源信息: {info}");
+
+        return sourceCreation.GetOrCreateAsync(info, cancellationToken);
+    }
+
+    void IInMemorySourceRepositoryAccessor.Add(Source source)
+    {
+        _sources[source.Id] = source;
+    }
+}
+
+
+internal interface ISourceCreationStrategy
+{
+    bool CanHandle(SourceInfo info);
+
+    ValueTask<Source> GetOrCreateAsync(
+        SourceInfo info,
+        CancellationToken cancellationToken = default);
+}
+
+internal interface IInMemorySourceRepositoryAccessor
+{
+    void Add(Source source);
+}
+
+internal sealed class InMemorySourceRepository<TSourceInfo>(
+        IInMemorySourceRepositoryAccessor accessor
+    ) : ISourceCreationStrategy
+    where TSourceInfo : SourceInfo
+{
+    private readonly ConcurrentDictionary<TSourceInfo, Source> _sources = [];
+
+    public bool CanHandle(SourceInfo info)
+    {
+        return info is TSourceInfo;
+    }
+
+    public ValueTask<Source> GetOrCreateAsync(
+        SourceInfo info,
+        CancellationToken cancellationToken)
+    {
+        if (info is not TSourceInfo tInfo)
+            throw new NotSupportedException("不支持的来源信息");
+
+        if (_sources.TryGetValue(tInfo, out var source))
             return ValueTask.FromResult(source);
 
         source = Source.Create(SourceId.Create(), info);
-        _xingzhe[info] = source;
-        _sources[source.Id] = source;
+        _sources[tInfo] = source;
+        accessor.Add(source);
 
         return ValueTask.FromResult(source);
     }

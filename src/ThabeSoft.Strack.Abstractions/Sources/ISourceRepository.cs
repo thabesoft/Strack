@@ -10,6 +10,6 @@ public interface ISourceRepository
         CancellationToken cancellationToken = default);
 
     ValueTask<Source> GetOrCreateAsync(
-        XingZheSourceInfo info,
+        SourceInfo info,
         CancellationToken cancellationToken = default);
 }
