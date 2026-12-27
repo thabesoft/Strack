@@ -1,5 +1,7 @@
-﻿using ThabeSoft.Strack.Contents.Queries;
+﻿using Dynastream.Fit;
+using ThabeSoft.Strack.Contents.Queries;
 using ThabeSoft.Strack.Serialization.Fit;
+using ThabeSoft.Strack.Sources;
 
 namespace ThabeSoft.Strack.Contents;
 
@@ -28,7 +30,7 @@ internal sealed class FitContentQueryHandler(HttpClient httpClient) : IContentQu
                 4096,
                 true);
 
-            return await FitReader.ReadAsync(stream, cancellationToken);
+            return await GetContentAsync(stream);
         }
         else
         {
@@ -39,7 +41,20 @@ internal sealed class FitContentQueryHandler(HttpClient httpClient) : IContentQu
             await stream.CopyToAsync(ms, cancellationToken);
             ms.Seek(0, SeekOrigin.Begin);
 
-            return await FitReader.ReadAsync(ms, cancellationToken);
+            return await GetContentAsync(ms);
+        }
+
+
+        async Task<Content> GetContentAsync(Stream stream)
+        {
+            var result = await FitReader.ReadAsync(stream, cancellationToken);
+
+            return new()
+            {
+                Source = Source.CreateTemplate(fit.SourceInfo),
+                Activity = result.Activity,
+                Samples = result.Samples
+            };
         }
     }
 }

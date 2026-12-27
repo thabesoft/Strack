@@ -29,10 +29,9 @@ public static class StrackXingZheDependencyInjectionExtensions
                 .ConfigurePrimaryHttpMessageHandler(sp =>
                 {
                     var optinos = sp.GetRequiredService<IOptions<XingZheOptions>>().Value;
-                    var cookie = new Cookie("sessionId", optinos.SessionId, "/", optinos.BaseAddress.Host);
 
                     var cookies = new CookieContainer();
-                    cookies.Add(cookie);
+                    cookies.Add(new Cookie("sessionid", optinos.SessionId, "/", optinos.BaseAddress.Host));
 
                     return new HttpClientHandler
                     {

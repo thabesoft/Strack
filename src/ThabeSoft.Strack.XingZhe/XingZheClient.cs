@@ -1,6 +1,7 @@
 ﻿using System.Net.Http.Json;
 using System.Text.Json.Serialization;
 using ThabeSoft.Strack.Shared.Http;
+using ThabeSoft.Strack.Sources.XingZhe;
 using ThabeSoft.Strack.XingZhe.Models;
 
 namespace ThabeSoft.Strack.XingZhe;
@@ -43,11 +44,11 @@ internal sealed class XingZheClient(HttpClient httpClient)
     /// </summary>
     /// <param name="activityId">活动Id</param>
     public async Task<ApiResponse<ActivitySamplesData>> GetActivitySamplesAsync(
-        long activityId,
+        XingZheActivityId activityId,
         CancellationToken cancellationToken = default)
     {
         return await httpClient.GetFromJsonAsync(
-             requestUri: $"api/v1/pgworkout/{activityId}/stream/",
+             requestUri: $"api/v1/pgworkout/{activityId.Value}/stream/",
              JsonContext.ApiResponseActivitySamplesData,
              cancellationToken: cancellationToken);
     }
@@ -59,11 +60,11 @@ internal sealed class XingZheClient(HttpClient httpClient)
     /// <param name="activityId">活动Id</param>
     public async Task DownloadActivityFitAsync(
         Stream destination,
-        long activityId,
+        XingZheActivityId activityId,
         CancellationToken cancellationToken = default)
     {
         await using var stream = await httpClient.GetStreamAsync(
-            requestUri: $"api/v1/workout/{activityId}/fit/",
+            requestUri: $"api/v1/workout/{activityId.Value}/fit/",
             cancellationToken: cancellationToken);
 
         await stream.CopyToAsync(destination, cancellationToken);
@@ -76,11 +77,11 @@ internal sealed class XingZheClient(HttpClient httpClient)
     /// <param name="activityId">活动Id</param>
     public async Task DownloadActivityGpxAsync(
         Stream destination,
-        long activityId,
+        XingZheActivityId activityId,
         CancellationToken cancellationToken = default)
     {
         await using var stream = await httpClient.GetStreamAsync(
-            requestUri: $"api/v1/workout/{activityId}/gpx/",
+            requestUri: $"api/v1/workout/{activityId.Value}/gpx/",
             cancellationToken: cancellationToken);
 
         await stream.CopyToAsync(destination, cancellationToken);

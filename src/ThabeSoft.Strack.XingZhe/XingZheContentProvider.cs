@@ -32,7 +32,7 @@ internal sealed class XingZheContentProvider(
             throw new InvalidProgramException($"行者活动信息请求失败: {activityResponse.Message}");
 
         // 请求采样信息
-        var samplesResponse = await client.GetActivitySamplesAsync(xingZhe.ActivityId.Value, cancellationToken);
+        var samplesResponse = await client.GetActivitySamplesAsync(xingZhe.ActivityId, cancellationToken);
         if (!samplesResponse.IsSuccess)
             throw new InvalidProgramException($"行者活动采样请求失败: {activityResponse.Message}");
 
