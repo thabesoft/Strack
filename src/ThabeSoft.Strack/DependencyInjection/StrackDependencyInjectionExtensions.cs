@@ -37,18 +37,8 @@ public static class StrackDependencyInjectionExtensions
 
         private void AddUseCases()
         {
-            descriptors.AddSingleton<ImportActivityUseCase>();
-            descriptors.AddSingleton<ExportActivityUseCase>();
-
-
-            descriptors.AddSingleton<StrackUseCases.ExportActivityToFile>(sp => sp
-                .GetRequiredService<ExportActivityUseCase>().ToFileAsync);
-            descriptors.AddSingleton<StrackUseCases.ExportActivityToText>(sp => sp
-                .GetRequiredService<ExportActivityUseCase>().ToTextAsync);
-
-            descriptors.AddSingleton<StrackUseCases.ImportActivityFromXingZhe>(sp => sp
-                .GetRequiredService<ImportActivityUseCase>().FromXingActivityZheAsync);
-
+            descriptors.AddSingleton<IImportActivityUseCase, ImportActivityUseCase>();
+            descriptors.AddSingleton<IExportActivityUseCase, ExportActivityUseCase>();
         }
 
         private void AddInMemoryRepositories()

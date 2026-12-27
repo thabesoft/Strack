@@ -10,14 +10,15 @@ namespace ThabeSoft.Strack.UseCases;
 
 
 internal sealed class ImportActivityUseCase(
-    IImporterProvider importerProvider,
-    IXingZheSourceRepository xingZheSourceRepository,
-    IActivityRepository activityRepository,
-    ISampleRepository sampleRepository)
+        IImporterProvider importerProvider,
+        IXingZheSourceRepository xingZheSourceRepository,
+        IActivityRepository activityRepository,
+        ISampleRepository sampleRepository
+    ) : IImportActivityUseCase
 {
     private readonly IImporter _importer = importerProvider.Get(Sources.SourceType.XingZhe);
 
-    public async Task<ActivityId> FromXingActivityZheAsync(
+    public async Task<ActivityId> FromXingZheAsync(
         XingZheActivityId xingZheActivityId,
         CancellationToken cancellationToken = default)
     {

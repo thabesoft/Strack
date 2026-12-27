@@ -3,6 +3,7 @@ using System.Xml.Linq;
 using ThabeSoft.Strack.Export;
 using ThabeSoft.Strack.IntegrationTests.Internals;
 using ThabeSoft.Strack.Sources.XingZhe;
+using ThabeSoft.Strack.UseCases;
 
 namespace ThabeSoft.Strack.IntegrationTests;
 
@@ -15,14 +16,14 @@ public class ImportExportTests
     public async Task ImportFromXingZheExportToGpxV1_1()
     {
         var activityId = TestService.Get<IOptions<TestOptions>>().Value.ActivityId;
-        var importActivity = TestService.Get<StrackUseCases.ImportActivityFromXingZhe>();
-        var exportToText = TestService.Get<StrackUseCases.ExportActivityToText>();
+        var importActivity = TestService.Get<IImportActivityUseCase>();
+        var exportToText = TestService.Get<IExportActivityUseCase>();
 
-        var importedActivityId = await importActivity(
+        var importedActivityId = await importActivity.FromXingZheAsync(
             XingZheActivityId.From(activityId),
             TestContext.CancellationToken);
 
-        var content = await exportToText(
+        var content = await exportToText.ToTextAsync(
             importedActivityId,
             ExportFormat.GpxV1_1,
             TestContext.CancellationToken);

@@ -8,7 +8,8 @@ namespace ThabeSoft.Strack.UseCases;
 internal sealed class ExportActivityUseCase(
         IExporterProvider exporterProvider,
         IActivityRepository activityRepository,
-        ISampleRepository sampleRepository)
+        ISampleRepository sampleRepository
+    ) : IExportActivityUseCase
 {
     public async Task ToFileAsync(
         ActivityId activityId,
