@@ -1,4 +1,5 @@
-﻿using ThabeSoft.Strack.XingZhe;
+﻿using ThabeSoft.Strack.Sources.XingZhe;
+using ThabeSoft.Strack.XingZhe;
 using ThabeSoft.Strack.XingZhe.Models;
 
 namespace ThabeSoft.Strack.UnitTests.Http;
@@ -43,7 +44,7 @@ public class XingZheClientTests
         var client = new XingZheClient(httpClient);
 
         var response = await client.GetActivitySamplesAsync(
-            0,
+            XingZheActivityId.From(1),
             TestContext.CancellationToken);
 
         Assert.HasCount(ResponseContent.ActivitySamples.Count, response.Data.Timestamp);
