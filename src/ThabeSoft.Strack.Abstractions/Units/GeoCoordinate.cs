@@ -1,6 +1,4 @@
-﻿using ThabeSoft.Strack.Internals;
-
-namespace ThabeSoft.Strack.Units;
+﻿namespace ThabeSoft.Strack.Units;
 
 
 /// <summary>
@@ -21,7 +19,7 @@ public readonly record struct GeoCoordinate
     public required double Longitude
     {
         get; init => field = value
-            .InRange(-180, 180, $"经度范围应在 [-180, 180] 之间, 当前: {value}");
+            .ThrowIfNotInRange(-180, 180, $"经度范围应在 [-180, 180] 之间, 当前: {value}");
     }
 
     /// <summary>
@@ -30,7 +28,7 @@ public readonly record struct GeoCoordinate
     public required double Latitude
     {
         get; init => field = value
-            .InRange(-90, 90, $"维度范围应在 [-90, 90] 之间, 当前: {value}");
+            .ThrowIfNotInRange(-90, 90, $"维度范围应在 [-90, 90] 之间, 当前: {value}");
     }
 
 

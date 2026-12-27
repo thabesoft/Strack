@@ -59,10 +59,6 @@ public readonly record struct UnixTime
         _ => throw new ArgumentOutOfRangeException(nameof(Type))
     };
 
-    public DateTimeOffset ToDateTimeOffset(TimeSpan offset) => ToDateTimeOffset()
-        .ToOffset(offset);
-
-
     public override string ToString() => $"{Value} s";
 }
 

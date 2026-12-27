@@ -1,4 +1,4 @@
-﻿using ThabeSoft.Strack.XingZhe.Utils;
+﻿using ThabeSoft.Strack.Shared.Http;
 
 namespace ThabeSoft.Strack.XingZhe.Models;
 
@@ -23,27 +23,27 @@ internal sealed record class ActivitiesQuery : IQueryParameters
     public required int Skip
     {
         get; init => field = value
-            .NonNegative("起始数量不可为负数");
+            .ThrowIfNegative("起始数量不可为负数");
     }
     public required int Take
     {
         get; init => field = value
-            .Positive("获取数量不可为负数");
+            .ThrowIfZeroNegative("获取数量不可为负数");
     }
     public XingZheActivityType? Sport
     {
         get; init => field = value
-            ?.Defined($"不支持的的活动类型: {value}");
+            ?.ThrowIfNotDefined($"不支持的的活动类型: {value}");
     }
     public int? Year
     {
         get; init => field = value
-            ?.NonNegative("年份不可为负数");
+            ?.ThrowIfNegative("年份不可为负数");
     }
     public int? Month
     {
         get; init => field = value
-            ?.InRange(1, 12, $"月份范围只能在[1~12], 当前: {value}");
+            ?.ThrowIfNotInRange(1, 12, $"月份范围只能在[1~12], 当前: {value}");
     }
 
 
@@ -58,7 +58,7 @@ internal sealed record class ActivitiesQuery : IQueryParameters
     /// <param name="index">页数索引, 从0开始</param>
     public ActivitiesQuery Page(int index)
     {
-        index.NonNegative("页数不可为负数");
+        index.ThrowIfNegative("页数不可为负数");
         return this with { Skip = index * Take };
     }
 

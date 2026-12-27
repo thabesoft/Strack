@@ -1,4 +1,4 @@
-﻿using ThabeSoft.Strack.XingZhe.Utils;
+﻿using ThabeSoft.Strack.Shared.Http;
 
 namespace ThabeSoft.Strack.XingZhe.Models;
 
@@ -9,14 +9,14 @@ namespace ThabeSoft.Strack.XingZhe.Models;
 internal sealed record class ActivityQuery : IQueryParameters
 {
     private ActivityQuery() { }
-    public static ActivityQuery From(long activityId) =>
+    public static ActivityQuery Create(long activityId) =>
         new() { ActivityId = activityId };
 
 
     public required long ActivityId
     {
         get; init => field = value
-            .NonNegative("活动Id不可为负数");
+            .ThrowIfNegative("活动Id不可为负数");
     }
     public bool IncludeSegments { get; init; } = true;
     public bool IncludeSlopes { get; init; } = true;

@@ -12,6 +12,7 @@ public static class StackApplication
             .ConfigureServices(x => x
                 .AddStrack()
                 .AddStrackXingZhe()
+                .AddStrackIGPSport()
             );
     }
 

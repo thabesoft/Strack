@@ -1,5 +1,5 @@
-﻿using ThabeSoft.Strack.Units;
-using ThabeSoft.Strack.Activities;
+﻿using ThabeSoft.Strack.Activities;
+using ThabeSoft.Strack.Units;
 
 namespace ThabeSoft.Strack.Samples;
 
@@ -9,14 +9,44 @@ namespace ThabeSoft.Strack.Samples;
 /// </summary>
 public sealed record class Sample
 {
+    private Sample(SampleId id, ActivityId activityId)
+    {
+        Id = id;
+        ActivityId = activityId;
+    }
+    public static Sample CreateTemplate(DateTimeOffset timestamp)
+    {
+        return new(default, default)
+        {
+            Timestamp = timestamp
+        };
+    }
+    public static Sample Create(
+        SampleId id,
+        ActivityId activityId,
+        DateTimeOffset timestamp)
+    {
+        return new
+        (
+            id.ThrowIfDefault("活动Id不可默认值"),
+            activityId.ThrowIfDefault("来源Id不可为默认值")
+        )
+        {
+            Timestamp = timestamp
+        };
+    }
+
+
     /// <summary>
     /// Id
     /// </summary>
-    public required SampleId Id { get; init; }
+    public SampleId Id { get; }
     /// <summary>
     /// 活动 Id
     /// </summary>
-    public required ActivityId ActivityId { get; init; }
+    public ActivityId ActivityId { get; }
+
+
     /// <summary>
     /// 时间
     /// </summary>
@@ -45,7 +75,7 @@ public sealed record class Sample
     public Speed? Speed
     {
         get; init => field = value
-            ?.NonNegative("速度不可为负数");
+            ?.ThrowIfNegative("速度不可为负数");
     }
     /// <summary>
     /// 距离
@@ -53,7 +83,7 @@ public sealed record class Sample
     public Length? Distance
     {
         get; init => field = value
-            ?.NonNegative("距离不可为负数");
+            ?.ThrowIfNegative("距离不可为负数");
     }
     /// <summary>
     /// 心率
@@ -61,7 +91,7 @@ public sealed record class Sample
     public Frequency? Heartrate
     {
         get; init => field = value
-            ?.NonNegative("心率不可为负数");
+            ?.ThrowIfNegative("心率不可为负数");
     }
     /// <summary>
     /// 踏频
@@ -69,7 +99,7 @@ public sealed record class Sample
     public Frequency? Cadence
     {
         get; init => field = value
-            ?.NonNegative("踏频不可为负数");
+            ?.ThrowIfNegative("踏频不可为负数");
     }
     /// <summary>
     /// 功率
@@ -77,6 +107,6 @@ public sealed record class Sample
     public Power? Power
     {
         get; init => field = value
-            ?.NonNegative("功率不可为负数");
+            ?.ThrowIfNegative("功率不可为负数");
     }
 }

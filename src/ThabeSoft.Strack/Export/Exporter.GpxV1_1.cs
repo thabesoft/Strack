@@ -1,4 +1,5 @@
-﻿using ThabeSoft.Strack.Export.Converters;
+﻿using ThabeSoft.Strack.Contents;
+using ThabeSoft.Strack.Export.Converters;
 
 namespace ThabeSoft.Strack.Export;
 
@@ -8,15 +9,15 @@ namespace ThabeSoft.Strack.Export;
 /// </summary>
 internal sealed class GpxV1_1Exporter : IExporter
 {
-    public ExportFormat Format => ExportFormat.GpxV1_1;
+    public ExportFormatType FormatType => ExportFormatType.GpxV1_1;
     public string FormatExtension => "gpx";
 
 
     public Task ExportAsync(
         Stream destination,
-        ExportData data,
+        Content content,
         CancellationToken cancellationToken = default)
     {
-        return GpxV1_1Converter.WriteAsync(destination, data, cancellationToken);
+        return GpxV1_1Converter.WriteAsync(destination, content, cancellationToken);
     }
 }

@@ -1,5 +1,6 @@
 ﻿using System.Net.Http.Json;
 using System.Text.Json.Serialization;
+using ThabeSoft.Strack.Shared.Http;
 using ThabeSoft.Strack.XingZhe.Models;
 
 namespace ThabeSoft.Strack.XingZhe;
@@ -92,8 +93,6 @@ internal sealed class XingZheClient(HttpClient httpClient)
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     UseStringEnumConverter = true
 )]
-// 结果
-[JsonSerializable(typeof(ApiResponse))]
 [JsonSerializable(typeof(ApiResponse<ActivitiesData>))]
 [JsonSerializable(typeof(ApiResponse<ActivityData>))]
 [JsonSerializable(typeof(ApiResponse<ActivitySamplesData>))]

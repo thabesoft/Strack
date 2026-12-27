@@ -5,6 +5,8 @@
     <Project Path="src/ThabeSoft.Strack/ThabeSoft.Strack.csproj" Id="c6d388b5-ff8f-4781-8ab0-32d56584f196" />
   </Folder>
   <Folder Name="/Modules/">
+    <Project Path="src/ThabeSoft.Strack.IGPSPort/ThabeSoft.Strack.IGPSPort.csproj" />
+    <Project Path="src/ThabeSoft.Strack.Shared/ThabeSoft.Strack.Shared.csproj" Id="3ce1e4f2-f805-4182-9ba4-1129542fec53" />
     <Project Path="src/ThabeSoft.Strack.XingZhe/ThabeSoft.Strack.XingZhe.csproj" />
   </Folder>
   <Folder Name="/Tests/">

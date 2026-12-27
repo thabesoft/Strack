@@ -2,14 +2,15 @@
 
 internal sealed class ExporterProvider(IEnumerable<IExporter> exporters) : IExporterProvider
 {
-    private readonly Dictionary<ExportFormat, IExporter> _exporters =
-       exporters.ToDictionary(key => key.Format);
+    private readonly Dictionary<ExportFormatType, IExporter> _exporters = exporters
+        .DistinctBy(x => x.FormatType)
+        .ToDictionary(key => key.FormatType);
 
-    public IExporter Get(ExportFormat format)
+    public IExporter Get(ExportFormatType formatType)
     {
-        if (_exporters.TryGetValue(format, out var exporter))
+        if (_exporters.TryGetValue(formatType, out var exporter))
             return exporter;
 
-        throw new NotSupportedException($"不支持导出的格式: {format}");
+        throw new NotSupportedException($"不支持导出的格式: {formatType}");
     }
 }

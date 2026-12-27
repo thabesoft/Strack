@@ -1,5 +1,4 @@
 ﻿using ThabeSoft.Strack.Activities;
-using ThabeSoft.Strack.Internals;
 
 namespace ThabeSoft.Strack.Laps;
 
@@ -7,23 +6,57 @@ namespace ThabeSoft.Strack.Laps;
 /// <summary>
 /// 圈
 /// </summary>
-public sealed class Lap
+public sealed record class Lap
 {
+    private Lap(LapId id, ActivityId activityId)
+    {
+        Id = id;
+        ActivityId = activityId;
+    }
+    public static Lap CreateTemplate(
+        DateTimeOffset startTime,
+        DateTimeOffset endTime)
+    {
+        return new(default, default)
+        {
+            StartTime = startTime,
+            EndTime = endTime
+        };
+    }
+    public static Lap Create(
+        LapId id,
+        ActivityId activityId,
+        DateTimeOffset startTime,
+        DateTimeOffset endTime)
+    {
+        return new
+        (
+            id.ThrowIfDefault("活动Id不可默认值"),
+            activityId.ThrowIfDefault("来源Id不可为默认值")
+        )
+        {
+            StartTime = startTime,
+            EndTime = endTime
+        };
+    }
+
+
     /// <summary>
     /// Id
     /// </summary>
-    public required LapId Id { get; init; }
+    public LapId Id { get; }
     /// <summary>
     /// 活动 Id
     /// </summary>
-    public required ActivityId ActivityId { get; init; }
+    public ActivityId ActivityId { get; }
+
 
     /// <summary>
     /// 开始时间
     /// </summary>
     public required DateTimeOffset StartTime
     {
-        get; init => field = value.NotDefault("开始时间不可为默认值");
+        get; init;
     }
 
     /// <summary>
@@ -31,7 +64,7 @@ public sealed class Lap
     /// </summary>
     public required DateTimeOffset EndTime
     {
-        get; init => field = value.NotDefault("结束时间不可为默认值")
-            .Must(v => v >= StartTime, "结束时间不可早于开始时间");
+        get; init => field = value
+            .ThrowIf(v => v >= StartTime, "结束时间不可早于开始时间");
     }
 }

@@ -1,26 +1,30 @@
 ﻿using ThabeSoft.Strack.Activities;
+using ThabeSoft.Strack.Contents;
 using ThabeSoft.Strack.Export;
-using ThabeSoft.Strack.Repositories;
+using ThabeSoft.Strack.Samples;
+using ThabeSoft.Strack.Shared.Extensions;
+using ThabeSoft.Strack.Sources;
 
 namespace ThabeSoft.Strack.UseCases;
 
 
-internal sealed class ExportActivityUseCase(
+public sealed class ExportActivityUseCase(
         IExporterProvider exporterProvider,
+        ISourceRepository sourceRepository,
         IActivityRepository activityRepository,
         ISampleRepository sampleRepository
-    ) : IExportActivityUseCase
+    )
 {
     public async Task ToFileAsync(
         ActivityId activityId,
-        ExportFormat format,
+        ExportFormatType format,
         string fileName,
         string? directory = null,
         bool overwrite = false,
         CancellationToken cancellationToken = default)
     {
         var exporter = exporterProvider.Get(format);
-        var exportData = await GetExportDataAsync(activityId, cancellationToken);
+        var exportData = await GetExportContentAsync(activityId, cancellationToken);
 
         await exporter.ExportToFileAsync(
             exportData,
@@ -32,29 +36,33 @@ internal sealed class ExportActivityUseCase(
 
     public async Task<string> ToTextAsync(
         ActivityId activityId,
-        ExportFormat format,
+        ExportFormatType format,
         CancellationToken cancellationToken = default)
     {
         var exporter = exporterProvider.Get(format);
-        var exportData = await GetExportDataAsync(activityId, cancellationToken);
+        var exportData = await GetExportContentAsync(activityId, cancellationToken);
 
         return await exporter
             .ExportToTextAsync(exportData, cancellationToken);
     }
 
 
-    private async Task<ExportData> GetExportDataAsync(
+    private async Task<Content> GetExportContentAsync(
        ActivityId activityId,
        CancellationToken cancellationToken = default)
     {
         var activity = await activityRepository
             .GetByIdAsync(activityId, cancellationToken);
 
+        var source = await sourceRepository
+            .GetByIdAsync(activity.SourceId, cancellationToken);
+
         var samples = await sampleRepository
             .GetByActivityIdAsync(activityId, cancellationToken);
 
         return new()
         {
+            Source = source,
             Activity = activity,
             Samples = samples
         };

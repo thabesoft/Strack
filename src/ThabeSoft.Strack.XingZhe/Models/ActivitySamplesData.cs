@@ -1,7 +1,7 @@
 ﻿using System.Collections.Immutable;
 using System.Text.Json.Serialization;
+using ThabeSoft.Strack.Shared.Json;
 using ThabeSoft.Strack.Units;
-using ThabeSoft.Strack.XingZhe.Converters;
 
 namespace ThabeSoft.Strack.XingZhe.Models;
 
@@ -44,7 +44,7 @@ internal sealed record class ActivitySamplesData
     /// 坐标
     /// </summary>
     [JsonPropertyName("location")]
-    [JsonConverter(typeof(GeoCoordinateArrayConverter))]
+    [JsonConverter(typeof(GeoCoordinateLongitudeFirstArrayConverter))]
     public ImmutableArray<GeoCoordinate> Location { get; init; } = [];
 
 

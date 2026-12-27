@@ -3,5 +3,5 @@
 
 public interface IExporterProvider
 {
-    IExporter Get(ExportFormat format);
+    IExporter Get(ExportFormatType formatType);
 }

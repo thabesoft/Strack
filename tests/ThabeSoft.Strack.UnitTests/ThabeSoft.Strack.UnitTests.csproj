@@ -5,6 +5,8 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <ProjectReference Include="..\..\src\ThabeSoft.Strack.Hosting\ThabeSoft.Strack.Hosting.csproj" />
+	  <ProjectReference Include="..\..\src\ThabeSoft.Strack.IGPSport\ThabeSoft.Strack.IGPSport.csproj" />
 	  <ProjectReference Include="..\..\src\ThabeSoft.Strack.XingZhe\ThabeSoft.Strack.XingZhe.csproj" />
 	  <ProjectReference Include="..\..\src\ThabeSoft.Strack\ThabeSoft.Strack.csproj" />
 	</ItemGroup>

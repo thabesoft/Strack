@@ -8,20 +8,40 @@ namespace ThabeSoft.Strack.Activities;
 /// </summary>
 public sealed record class Activity
 {
+    private Activity(ActivityId id, SourceId sourceId)
+    {
+        Id = id;
+        SourceId = sourceId;
+    }
+    public static Activity CreateTemplate()
+    {
+        return new(default, default);
+    }
+    public static Activity Create(ActivityId id, SourceId sourceId)
+    {
+        return new
+        (
+            id.ThrowIfDefault("活动Id不可默认值"),
+            sourceId.ThrowIfDefault("来源Id不可为默认值")
+        );
+    }
+
+
+
     /// <summary>
     /// Id
     /// </summary>
-    public required ActivityId Id { get; init; }
+    public ActivityId Id { get; }
     /// <summary>
     /// 来源 Id
     /// </summary>
-    public required SourceId SourceId { get; init; }
+    public SourceId SourceId { get; }
 
 
     /// <summary>
     /// 标题
     /// </summary>
-    public required string Title { get; init; }
+    public string Title { get; init; } = string.Empty;
     /// <summary>
     /// 类型
     /// </summary>

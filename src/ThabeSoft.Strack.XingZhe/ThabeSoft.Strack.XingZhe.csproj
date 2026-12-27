@@ -15,15 +15,16 @@
 	</ItemGroup>
 
 	<!--依赖项目-->
-
+	<ItemGroup>
+		<ProjectReference Include="..\ThabeSoft.Strack.Abstractions\ThabeSoft.Strack.Abstractions.csproj" />
+		<ProjectReference Include="..\ThabeSoft.Strack.Shared\ThabeSoft.Strack.Shared.csproj" />
+	</ItemGroup>
 
 	<!--测试可见-->
 	<ItemGroup>
 		<InternalsVisibleTo Include="ThabeSoft.Strack.UnitTests" />
 	</ItemGroup>
-	<ItemGroup>
-	  <ProjectReference Include="..\ThabeSoft.Strack.Abstractions\ThabeSoft.Strack.Abstractions.csproj" />
-	</ItemGroup>
+
 
 	<!--调试文件-->
 	<PropertyGroup Condition="'$(Configuration)'=='Release'">

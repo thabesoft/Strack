@@ -1,9 +1,12 @@
 ﻿using Microsoft.Extensions.DependencyInjection.Extensions;
 using ThabeSoft.Strack;
+using ThabeSoft.Strack.Activities;
+using ThabeSoft.Strack.Contents;
 using ThabeSoft.Strack.Export;
-using ThabeSoft.Strack.Import;
-using ThabeSoft.Strack.Repositories;
+using ThabeSoft.Strack.Hasher;
 using ThabeSoft.Strack.Repositories.InMemory;
+using ThabeSoft.Strack.Samples;
+using ThabeSoft.Strack.Sources;
 using ThabeSoft.Strack.UseCases;
 
 
@@ -19,33 +22,28 @@ public static class StrackDependencyInjectionExtensions
     {
         public IServiceCollection AddStrack()
         {
+            // 哈希
+            descriptors.TryAddSingleton<HashProvider>();
+            descriptors.TryAddSingleton<IHasher, SHA256Hasher>();
+
+            // 仓储
+            descriptors.TryAddSingleton<IActivityRepository, InMemoryActivityRepository>();
+            descriptors.TryAddSingleton<ISampleRepository, InMemorySampleRepository>();
+            descriptors.TryAddSingleton<ISourceRepository, InMemorySourceRepository>();
+
+
             // 导入
-            descriptors.TryAddSingleton<IImporterProvider, ImporterProvider>();
+            descriptors.TryAddSingleton<IContentProvider, FitContentReader>();
 
             // 导出
             descriptors.TryAddSingleton<IExporterProvider, ExporterProvider>();
             descriptors.TryAddSingleton<IExporter, GpxV1_1Exporter>();
 
-            // 仓储
-            descriptors.AddInMemoryRepositories();
-
             // 用例
-            descriptors.AddUseCases();
+            descriptors.AddSingleton<ImportActivityUseCase>();
+            descriptors.AddSingleton<ExportActivityUseCase>();
 
             return descriptors;
-        }
-
-        private void AddUseCases()
-        {
-            descriptors.AddSingleton<IImportActivityUseCase, ImportActivityUseCase>();
-            descriptors.AddSingleton<IExportActivityUseCase, ExportActivityUseCase>();
-        }
-
-        private void AddInMemoryRepositories()
-        {
-            descriptors.TryAddSingleton<IActivityRepository, InMemoryActivityRepository>();
-            descriptors.TryAddSingleton<ISampleRepository, InMemorySampleRepository>();
-            descriptors.TryAddSingleton<IXingZheSourceRepository, InMemoryXingZheSourceRepository>();
         }
     }
 }

@@ -16,12 +16,7 @@ internal sealed class InMemorySampleRepository : ISampleRepository
 
         if (!_values.TryGetValue(key, out var sample))
         {
-            sample = new Sample()
-            {
-                Id = SampleId.Create(),
-                ActivityId = activityId,
-                Timestamp = time
-            };
+            sample = Sample.Create(SampleId.Create(), activityId, time);
             _values[key] = sample;
         }
 

@@ -23,10 +23,8 @@ internal sealed class InMemoryActivityRepository : IActivityRepository
         var activity = _items.Values.FirstOrDefault(x => x.SourceId == sourceId);
         if (activity is null)
         {
-            activity = new Activity()
+            activity = Activity.Create(ActivityId.Create(), sourceId) with
             {
-                Id = ActivityId.Create(),
-                SourceId = sourceId,
                 Title = "未命名活动"
             };
             _items[activity.Id] = activity;

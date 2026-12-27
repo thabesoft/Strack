@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using System.Net;
-using ThabeSoft.Strack.Import;
+using ThabeSoft.Strack.Contents;
 using ThabeSoft.Strack.XingZhe;
 
 
@@ -14,9 +14,6 @@ public static class StrackXingZheDependencyInjectionExtensions
 {
     extension(IServiceCollection descriptors)
     {
-        /// <summary>
-        /// 添加 行者客户端 相关的业务, 详情查看 <see cref="IXingZheClient"/>
-        /// </summary>
         public IServiceCollection AddStrackXingZhe()
         {
             descriptors.AddOptions<XingZheOptions>()
@@ -48,7 +45,7 @@ public static class StrackXingZheDependencyInjectionExtensions
                 });
 
             descriptors.TryAddTransient<XingZheClient>();
-            descriptors.TryAddSingleton<IImporter, XingZheImporter>();
+            descriptors.TryAddSingleton<IContentProvider, XingZheContentProvider>();
 
             return descriptors;
         }

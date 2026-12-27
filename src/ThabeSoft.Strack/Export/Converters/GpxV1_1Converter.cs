@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using System.Xml;
+using ThabeSoft.Strack.Contents;
 
 namespace ThabeSoft.Strack.Export.Converters;
 
@@ -17,7 +18,7 @@ internal sealed class GpxV1_1Converter
 
     public static async Task WriteAsync(
         Stream destination,
-        ExportData data,
+        Content content,
         CancellationToken cancellationToken = default)
     {
         var settings = new XmlWriterSettings
@@ -45,20 +46,20 @@ internal sealed class GpxV1_1Converter
                 await writer.WriteAttributeStringAsync(null, "creator", null, DefaultCreator);
 
                 // 元素
-                await writer.WriteElementStringAsync(null, "name", null, data.Activity.Title);
+                await writer.WriteElementStringAsync(null, "name", null, content.Activity.Title);
                 await writer.WriteElementStringAsync(null, "desc", null, DefaultDescription);
-                await writer.WriteElementStringAsync(null, "time", null, FormatDateTime(data.Activity.StartTime.UtcDateTime));
+                await writer.WriteElementStringAsync(null, "time", null, FormatDateTime(content.Activity.StartTime.UtcDateTime));
 
                 // 轨迹节点
                 await using (await writer.ScopeWriteElementAsync(null, "trk", null))
                 {
                     // 轨迹名称
-                    await writer.WriteElementStringAsync(null, "name", null, data.Activity.Title);
+                    await writer.WriteElementStringAsync(null, "name", null, content.Activity.Title);
 
                     // 分段节点
                     await using (await writer.ScopeWriteElementAsync(null, "trkseg", null))
                     {
-                        foreach (var p in data.Samples)
+                        foreach (var p in content.Samples)
                         {
                             cancellationToken.ThrowIfCancellationRequested();
                             if (p.Location is null) continue;
