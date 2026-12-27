@@ -5,5 +5,6 @@ internal sealed class TestOptions
 {
     public const string SelectionPath = "Test";
 
-    public long ActivityId { get; init; }
+    public long XingZheActivityId { get; init; }
+    public long IGPSportActivityId { get; init; }
 }

@@ -1,8 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using ThabeSoft.Strack.Contents;
-using ThabeSoft.Strack.IGPSport;
-using ThabeSoft.Strack.Shared.Extensions;
-using ThabeSoft.Strack.Sources.Infos;
+using ThabeSoft.Strack.Contents.Queries;
+using ThabeSoft.Strack.Sources.IGPSport;
 
 namespace ThabeSoft.Strack.IGPSport;
 
@@ -10,15 +9,15 @@ namespace ThabeSoft.Strack.IGPSport;
 internal sealed class IGPSportContentProvider(
         IGPSportClient client,
         IServiceProvider serviceProvider
-    ) : IContentProvider
+    ) : IContentQueryHandler
 {
-    public bool CanHandle(IQuery location)
+    public bool CanHandle(IContentQuery location)
     {
         return location is IGPSportQuery;
     }
 
-    public async Task<Content> GetAsync(
-        IQuery query,
+    public async Task<Content> HandleAsync(
+        IContentQuery query,
         CancellationToken cancellationToken = default)
     {
         if (query is not IGPSportQuery iGPSportQuery)
@@ -31,7 +30,7 @@ internal sealed class IGPSportContentProvider(
             throw new InvalidProgramException($"迹驰活动信息请求失败: {activityResponse.Message}");
 
         // 导入Fit
-        var fitSourceLocation = new FitQuery()
+        var fitQuery = new FitQuery()
         {
             Uri = activityResponse.Data.FitFileUrl,
             ActivityTitle = activityResponse.Data.Title,
@@ -41,8 +40,12 @@ internal sealed class IGPSportContentProvider(
                 UserId = activityResponse.Data.UserId
             }
         };
-        return await serviceProvider
-            .GetServices<IContentProvider>()
-            .GetAsync(query, cancellationToken);
+
+        var handler = serviceProvider
+            .GetServices<IContentQueryHandler>()
+            .FirstOrDefault(x => x.CanHandle(fitQuery))
+            ?? throw new InvalidOperationException($"不支持查询的内容: {query}");
+
+        return await handler.HandleAsync(fitQuery, cancellationToken);
     }
 }

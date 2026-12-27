@@ -10,7 +10,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\ThabeSoft.Strack.IGPSPort\ThabeSoft.Strack.IGPSPort.csproj" />
+		<ProjectReference Include="..\ThabeSoft.Strack.IGPSPort\ThabeSoft.Strack.IGPSport.csproj" />
+		<ProjectReference Include="..\ThabeSoft.Strack.UseCases\ThabeSoft.Strack.UseCases.csproj" />
 		<ProjectReference Include="..\ThabeSoft.Strack.XingZhe\ThabeSoft.Strack.XingZhe.csproj" />
 		<ProjectReference Include="..\ThabeSoft.Strack\ThabeSoft.Strack.csproj" />
 	</ItemGroup>

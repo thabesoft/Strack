@@ -1,6 +1,4 @@
-﻿using ThabeSoft.Strack.Sources.Infos;
-
-namespace ThabeSoft.Strack.Sources;
+﻿namespace ThabeSoft.Strack.Sources;
 
 
 public interface ISourceRepository

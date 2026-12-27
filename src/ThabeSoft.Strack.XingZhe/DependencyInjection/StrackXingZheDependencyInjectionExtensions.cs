@@ -29,13 +29,10 @@ public static class StrackXingZheDependencyInjectionExtensions
                 .ConfigurePrimaryHttpMessageHandler(sp =>
                 {
                     var optinos = sp.GetRequiredService<IOptions<XingZheOptions>>().Value;
+                    var cookie = new Cookie("sessionId", optinos.SessionId, "/", optinos.BaseAddress.Host);
 
                     var cookies = new CookieContainer();
-                    foreach (var i in optinos.Cookies)
-                    {
-                        var cookie = new Cookie(i.Name, i.Value, i.Path, i.Domain);
-                        cookies.Add(cookie);
-                    }
+                    cookies.Add(cookie);
 
                     return new HttpClientHandler
                     {
@@ -45,7 +42,7 @@ public static class StrackXingZheDependencyInjectionExtensions
                 });
 
             descriptors.TryAddTransient<XingZheClient>();
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IContentProvider, XingZheContentProvider>());
+            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IContentQueryHandler, XingZheContentProvider>());
 
             return descriptors;
         }

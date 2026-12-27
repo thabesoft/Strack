@@ -1,7 +1,9 @@
-﻿using System.Net.Http.Json;
+﻿using System.Collections.Immutable;
+using System.Net.Http.Json;
 using System.Text.Json.Serialization;
 using ThabeSoft.Strack.IGPSport.Models;
 using ThabeSoft.Strack.Shared.Http;
+using ThabeSoft.Strack.Sources.IGPSport;
 
 namespace ThabeSoft.Strack.IGPSport;
 
@@ -54,13 +56,13 @@ internal sealed class IGPSportClient(HttpClient httpClient)
     /// 获取活动记圈 GET: service/sportg/sporth/activity/queryActivityLapV2?activityId={id: long}
     /// </summary>
     /// <param name="activityId">查询参数</param>
-    public async Task<ApiResponse<ActivitiesData>> GetActivityLapAsync(
+    public async Task<ApiResponse<ImmutableArray<ActivityLapData>>> GetActivityLapAsync(
         IGPSportActivityId activityId,
         CancellationToken cancellationToken = default)
     {
         return await httpClient.GetFromJsonAsync(
              requestUri: $"service/sportg/sporth/activity/queryActivityLapV2?activityId={activityId.Value}",
-             JsonContext.ApiResponseActivitiesData,
+             JsonContext.ApiResponseImmutableArrayActivityLapData,
              cancellationToken: cancellationToken);
     }
 
@@ -87,5 +89,5 @@ internal sealed class IGPSportClient(HttpClient httpClient)
 [JsonSerializable(typeof(ApiResponse<UserData>))]
 [JsonSerializable(typeof(ApiResponse<ActivitiesData>))]
 [JsonSerializable(typeof(ApiResponse<ActivityData>))]
-//[JsonSerializable(typeof(ApiResponse<ActivitySamplesData>))]
+[JsonSerializable(typeof(ApiResponse<ImmutableArray<ActivityLapData>>))]
 internal partial class IGPSportWebApiJsonContext : JsonSerializerContext;

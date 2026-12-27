@@ -1,5 +1,6 @@
 ﻿using ThabeSoft.Strack.IGPSport;
 using ThabeSoft.Strack.IGPSport.Models;
+using ThabeSoft.Strack.Sources.IGPSport;
 
 namespace ThabeSoft.Strack.UnitTests.Http;
 
@@ -44,7 +45,7 @@ public class IGPSportClientTests
             IGPSportActivityId.From(0),
             TestContext.CancellationToken);
 
-        Assert.HasCount(ResponseContent.ActivityLap.Count, response.Data.Items);
+        Assert.HasCount(ResponseContent.ActivityLap.Count, response.Data);
     }
 
     public TestContext TestContext { get; set; }
@@ -111,131 +112,87 @@ file static class ResponseContent
     {
         public const string Json = """
         {
-            "code": 0,
-            "data": [
-            {
-                "items": [
-                {
-                    "avgAlt": 118,
-                    "avgHr": 124,
-                    "avgNegGrade": -0.9,
-                    "avgNegVerticalSpeed": -98.4,
-                    "avgPace": 272,
-                    "avgPosGrade": 0.85,
-                    "avgPosVerticalSpeed": 92.1,
-                    "avgSpeed": 3.68,
-                    "avgTemperature": 15,
-                    "differ": 0,
-                    "distance": 1350,
-                    "lap": "1",
-                    "maxAlt": 126.5,
-                    "maxHr": 152,
-                    "maxNegGrade": -3.1,
-                    "maxPosGrade": 2.2,
-                    "maxSpeed": 5.9,
-                    "maxTemperature": 17,
-                    "times": 320,
-                    "totalAscent": 4,
-                    "totalCalories": 58,
-                    "totalDescent": 5,
-                    "totalTimerTime": 320,
-                    "wktStepName": ""
-                },
-                {
-                    "avgAlt": 122,
-                    "avgHr": 131,
-                    "avgNegGrade": -1.2,
-                    "avgNegVerticalSpeed": -112.6,
-                    "avgPace": 258,
-                    "avgPosGrade": 1.1,
-                    "avgPosVerticalSpeed": 104.8,
-                    "avgSpeed": 3.88,
-                    "avgTemperature": 16,
-                    "differ": 0,
-                    "distance": 1425,
-                    "lap": "2",
-                    "maxAlt": 134.2,
-                    "maxHr": 160,
-                    "maxNegGrade": -4.0,
-                    "maxPosGrade": 2.6,
-                    "maxSpeed": 6.2,
-                    "maxTemperature": 18,
-                    "times": 340,
-                    "totalAscent": 5,
-                    "totalCalories": 62,
-                    "totalDescent": 6,
-                    "totalTimerTime": 340,
-                    "wktStepName": ""
-                },
-                {
-                    "avgAlt": 126,
-                    "avgHr": 136,
-                    "avgNegGrade": -1.4,
-                    "avgNegVerticalSpeed": -128.3,
-                    "avgPace": 246,
-                    "avgPosGrade": 1.25,
-                    "avgPosVerticalSpeed": 118.7,
-                    "avgSpeed": 4.06,
-                    "avgTemperature": 17,
-                    "differ": 0,
-                    "distance": 1425,
-                    "lap": "3",
-                    "maxAlt": 138.8,
-                    "maxHr": 164,
-                    "maxNegGrade": -4.6,
-                    "maxPosGrade": 3.0,
-                    "maxSpeed": 6.5,
-                    "maxTemperature": 19,
-                    "times": 340,
-                    "totalAscent": 6,
-                    "totalCalories": 65,
-                    "totalDescent": 7,
-                    "totalTimerTime": 340,
-                    "wktStepName": ""
-                }
-                ],
-                "lapName": "计圈",
-                "lapType": "normal"
-            },
-            {
-                "items": [
-                {
-                    "avgAlt": 122,
-                    "avgHr": 130,
-                    "avgNegGrade": -1.2,
-                    "avgNegVerticalSpeed": -113.1,
-                    "avgPosGrade": 1.05,
-                    "avgPosVerticalSpeed": 105.2,
-                    "avgPower": 0,
-                    "avgSpeed": 3.87,
-                    "avgTemperature": 16,
-                    "differ": 0,
-                    "distance": 4200,
-                    "lap": "全段",
-                    "leftBalance": -65535,
-                    "maxAlt": 138.8,
-                    "maxHr": 164,
-                    "maxNegGrade": -4.6,
-                    "maxPosGrade": 3.0,
-                    "maxPower": 0,
-                    "maxSpeed": 6.5,
-                    "maxTemperature": 19,
-                    "normalizedPower": 0,
-                    "rightBalance": -65535,
-                    "times": 1000,
-                    "totalAscent": 15,
-                    "totalCalories": 185,
-                    "totalDescent": 18,
-                    "totalTimerTime": 1000
-                }
-                ],
-                "lapName": "全段",
-                "lapType": "all"
-            }
-            ],
-            "message": "success",
-            "success": true
+          "code": 0,
+          "message": "success",
+          "data": {
+            "pageNo": 1,
+            "pageSize": 10,
+            "totalPage": 2,
+            "totalRows": 3,
+            "rows": [
+              {
+                "id": "fake-001",
+                "rideId": 10001,
+                "exerciseType": 0,
+                "title": "测试骑行 A",
+                "startTime": "2026.12.01",
+                "rideDistance": 12000.50,
+                "totalMovingTime": 3600,
+                "avgSpeed": 3.33,
+                "dataStatus": 1,
+                "errorType": 0,
+                "analysisStatus": 1,
+                "label": 1,
+                "isOpen": 0,
+                "unRead": false,
+                "icon": "https://example.com/icon.png",
+                "totalAscent": 120,
+                "recordTime": 3600,
+                "isCollected": false,
+                "product": 301,
+                "productName": "BSC300",
+                "deviceIcon": "https://example.com/device.png"
+              },
+              {
+                "id": "fake-002",
+                "rideId": 10002,
+                "exerciseType": 0,
+                "title": "测试骑行 B",
+                "startTime": "2026.12.02",
+                "rideDistance": 25000.00,
+                "totalMovingTime": 6200,
+                "avgSpeed": 4.03,
+                "dataStatus": 1,
+                "errorType": 0,
+                "analysisStatus": 1,
+                "label": 1,
+                "isOpen": 0,
+                "unRead": false,
+                "icon": "https://example.com/icon.png",
+                "totalAscent": 350,
+                "recordTime": 6200,
+                "isCollected": false,
+                "product": 301,
+                "productName": "BSC300",
+                "deviceIcon": "https://example.com/device.png"
+              },
+              {
+                "id": "fake-003",
+                "rideId": 10003,
+                "exerciseType": 0,
+                "title": "测试骑行 C",
+                "startTime": "2026.12.03",
+                "rideDistance": 8500.75,
+                "totalMovingTime": 2100,
+                "avgSpeed": 4.05,
+                "dataStatus": 1,
+                "errorType": 0,
+                "analysisStatus": 1,
+                "label": 1,
+                "isOpen": 0,
+                "unRead": false,
+                "icon": "https://example.com/icon.png",
+                "totalAscent": 60,
+                "recordTime": 2100,
+                "isCollected": false,
+                "product": 301,
+                "productName": "BSC300",
+                "deviceIcon": "https://example.com/device.png"
+              }
+            ]
+          }
         }
+        
         """;
     }
     public static class Activity

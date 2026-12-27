@@ -13,6 +13,7 @@ public static class StackApplication
                 .AddStrack()
                 .AddStrackXingZhe()
                 .AddStrackIGPSport()
+                .AddStrackUseCases()
             );
     }
 

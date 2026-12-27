@@ -1,14 +1,16 @@
 ﻿using Microsoft.Extensions.DependencyInjection.Extensions;
-using ThabeSoft.Strack;
 using ThabeSoft.Strack.Activities;
 using ThabeSoft.Strack.Contents;
-using ThabeSoft.Strack.Export;
-using ThabeSoft.Strack.Hasher;
+using ThabeSoft.Strack.Contents.Serialization;
+using ThabeSoft.Strack.Hashing;
 using ThabeSoft.Strack.Repositories.InMemory;
 using ThabeSoft.Strack.Samples;
+using ThabeSoft.Strack.Serialization;
+using ThabeSoft.Strack.Serialization.Gpx;
 using ThabeSoft.Strack.Sources;
-using ThabeSoft.Strack.Sources.Infos;
-using ThabeSoft.Strack.UseCases;
+using ThabeSoft.Strack.Sources.Fit;
+using ThabeSoft.Strack.Sources.IGPSport;
+using ThabeSoft.Strack.Sources.XingZhe;
 
 
 
@@ -24,22 +26,17 @@ public static class StrackDependencyInjectionExtensions
         public IServiceCollection AddStrack()
         {
             // 哈希
-            descriptors.TryAddSingleton<HashProvider>();
             descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IHasher, SHA256Hasher>());
 
             // 仓储
             descriptors.AddInMemoryRepository();
 
             // 内容
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IContentProvider, FitContentReader>());
+            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IContentQueryHandler, FitContentQueryHandler>());
 
             // 导出
-            descriptors.TryAddSingleton<IExporterProvider, ExporterProvider>();
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IExporter, GpxV1_1Exporter>());
-
-            // 用例
-            descriptors.AddSingleton<ImportActivityUseCase>();
-            descriptors.AddSingleton<ExportActivityUseCase>();
+            descriptors.TryAddSingleton<IFormatExtensionProvider, FormatExtensionProvider>();
+            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IContentSerializer, GpxV1_1ContentSerializer>());
 
             return descriptors;
         }

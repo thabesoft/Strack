@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
-using ThabeSoft.Strack.IGPSport.Models;
 using ThabeSoft.Strack.Shared.Json;
+using ThabeSoft.Strack.Sources.IGPSport;
 using ThabeSoft.Strack.Units;
 
 namespace ThabeSoft.Strack.IGPSport.Models;
@@ -41,14 +41,14 @@ internal sealed record class ActivityData
     /// 开始时间
     /// </summary>
     [JsonPropertyName("startTime")]
-    [JsonConverter(typeof(TimeJsonConverter))]
+    [JsonConverter(typeof(ActivityDataTimeJsonConverter))]
     public DateTimeOffset StartTime { get; init; }
 
     /// <summary>
     /// 结束时间
     /// </summary>
     [JsonPropertyName("endTime")]
-    [JsonConverter(typeof(TimeJsonConverter))]
+    [JsonConverter(typeof(ActivityDataTimeJsonConverter))]
     public DateTimeOffset EndTime { get; init; }
 
     /// <summary>
@@ -70,13 +70,11 @@ internal sealed record class ActivityData
     /// </summary>
     [JsonPropertyName("fitUrl")]
     [JsonConverter(typeof(StringUrlJsonConverter))]
-    public required Uri FitFileUrl { get; init; }
-
-
-
-    /// <summary>
-    /// 活动开始时间解析  yyyy.MM.dd
-    /// </summary>
-    internal class TimeJsonConverter() :
-        StringTimeJsonConverter("yyyy-MM-dd HH:mm:ss", TimeSpan.FromHours(8));
+    public required Uri FitFileUrl { get; init; } 
 }
+
+/// <summary>
+/// 活动开始时间解析  yyyy.MM.dd
+/// </summary>
+internal class ActivityDataTimeJsonConverter() :
+    StringTimeJsonConverter("yyyy-MM-dd HH:mm:ss", TimeSpan.FromHours(8));

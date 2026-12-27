@@ -1,6 +1,7 @@
 ﻿using System.Collections.Immutable;
 using System.Text.Json.Serialization;
 using ThabeSoft.Strack.Shared.Json;
+using ThabeSoft.Strack.Sources.XingZhe;
 using ThabeSoft.Strack.Units;
 
 namespace ThabeSoft.Strack.XingZhe.Models;

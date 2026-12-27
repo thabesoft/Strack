@@ -1,13 +1,14 @@
-﻿using System.Collections.Concurrent;
+﻿using Microsoft.Extensions.DependencyInjection;
+using System.Collections.Concurrent;
 using ThabeSoft.Strack.Sources;
-using ThabeSoft.Strack.Sources.Infos;
 
 namespace ThabeSoft.Strack.Repositories.InMemory;
 
 
 internal sealed class InMemorySourceRepository(
-        IEnumerable<ISourceCreationStrategy> creationStrategies
-    ) : ISourceRepository, IInMemorySourceRepositoryAccessor
+    IServiceProvider serviceProvider
+    ) : ISourceRepository,
+    IInMemorySourceRepositoryAccessor
 {
     private readonly ConcurrentDictionary<SourceId, Source> _sources = [];
 
@@ -25,7 +26,8 @@ internal sealed class InMemorySourceRepository(
         SourceInfo info,
         CancellationToken cancellationToken = default)
     {
-        var sourceCreation = creationStrategies
+        var sourceCreation = serviceProvider
+            .GetServices<ISourceCreationStrategy>()
             .FirstOrDefault(x => x.CanHandle(info))
             ?? throw new NotSupportedException($"不支持创建的来源信息: {info}");
 

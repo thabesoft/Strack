@@ -1,5 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 using ThabeSoft.Strack.Shared.Json;
+using ThabeSoft.Strack.Sources.IGPSport;
 
 namespace ThabeSoft.Strack.IGPSport.Models;
 

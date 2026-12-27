@@ -14,24 +14,8 @@ public sealed class IGPSPortOptions
     [Url]
     public Uri BaseAddress { get; set; } = DefaultBaseUri;
 
-    [ValidateEnumeratedItems]
-    public List<CookieOptions> Cookies { get; set; } = [];
-
-
-    public sealed class CookieOptions
-    {
-        [Required(AllowEmptyStrings = false, ErrorMessage = "不可为空或空白字符")]
-        public string Name { get; set; } = string.Empty;
-
-        [Required(AllowEmptyStrings = false, ErrorMessage = "不可为空或空白字符")]
-        public string Value { get; set; } = string.Empty;
-
-        [Required(AllowEmptyStrings = false, ErrorMessage = "不可为空或空白字符")]
-        public string Domain { get; set; } = DefaultBaseUri.Host;
-
-        [Required(AllowEmptyStrings = false, ErrorMessage = "不可为空或空白字符")]
-        public string Path { get; set; } = "/";
-    }
+    [Required(AllowEmptyStrings = false, ErrorMessage = "不可为空或空白字符")]
+    public string Authorization { get; set; } = string.Empty;
 }
 
 

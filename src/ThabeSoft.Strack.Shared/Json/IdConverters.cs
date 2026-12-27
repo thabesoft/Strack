@@ -1,5 +1,5 @@
-﻿using ThabeSoft.Strack.IGPSport;
-using ThabeSoft.Strack.XingZhe;
+﻿using ThabeSoft.Strack.Sources.IGPSport;
+using ThabeSoft.Strack.Sources.XingZhe;
 
 namespace ThabeSoft.Strack.Shared.Json;
 

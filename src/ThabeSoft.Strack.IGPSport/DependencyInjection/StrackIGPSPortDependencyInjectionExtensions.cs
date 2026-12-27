@@ -1,6 +1,8 @@
-﻿using Microsoft.Extensions.DependencyInjection.Extensions;
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using System.Net;
+using System.Net.Http.Headers;
 using ThabeSoft.Strack.Contents;
 using ThabeSoft.Strack.IGPSport;
 
@@ -25,27 +27,12 @@ public static class StrackIGPSPortDependencyInjectionExtensions
                 {
                     var optinos = sp.GetRequiredService<IOptions<IGPSPortOptions>>().Value;
                     client.BaseAddress = optinos.BaseAddress;
-                })
-                .ConfigurePrimaryHttpMessageHandler(sp =>
-                {
-                    var optinos = sp.GetRequiredService<IOptions<IGPSPortOptions>>().Value;
-
-                    var cookies = new CookieContainer();
-                    foreach (var i in optinos.Cookies)
-                    {
-                        var cookie = new Cookie(i.Name, i.Value, i.Path, i.Domain);
-                        cookies.Add(cookie);
-                    }
-
-                    return new HttpClientHandler
-                    {
-                        CookieContainer = cookies,
-                        UseCookies = true
-                    };
+                    client.DefaultRequestHeaders.Authorization = AuthenticationHeaderValue.Parse(optinos.Authorization);
+                    
                 });
 
             descriptors.TryAddTransient<IGPSportClient>();
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IContentProvider, IGPSportContentProvider>());
+            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IContentQueryHandler, IGPSportContentProvider>());
 
             return descriptors;
         }

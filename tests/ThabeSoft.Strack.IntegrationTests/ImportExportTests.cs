@@ -1,10 +1,9 @@
 ﻿using Microsoft.Extensions.Options;
 using System.Xml.Linq;
-using ThabeSoft.Strack.Contents;
-using ThabeSoft.Strack.Export;
+using ThabeSoft.Strack.Contents.Queries;
+using ThabeSoft.Strack.Contents.Serialization;
 using ThabeSoft.Strack.IntegrationTests.Internals;
 using ThabeSoft.Strack.UseCases;
-using ThabeSoft.Strack.XingZhe;
 
 namespace ThabeSoft.Strack.IntegrationTests;
 
@@ -16,17 +15,30 @@ public class ImportExportTests
     [TestMethod]
     public async Task ImportFromXingZheExportToGpxV1_1()
     {
-        var activityId = TestService.Get<IOptions<TestOptions>>().Value.ActivityId;
-        var importActivity = TestService.Get<ImportActivityUseCase>();
-        var exportToText = TestService.Get<ExportActivityUseCase>();
+        var activityId = TestService.Get<IOptions<TestOptions>>().Value.XingZheActivityId;
+        await ExportGpxV1_1Async(XingZheQuery.From(activityId));
+    }
+
+    [TestMethod]
+    public async Task ImportFromIGPSportExportToGpxV1_1()
+    {
+        var activityId = TestService.Get<IOptions<TestOptions>>().Value.IGPSportActivityId;
+        await ExportGpxV1_1Async(IGPSportQuery.From(activityId));
+    }
+
+
+    private async Task ExportGpxV1_1Async(IContentQuery query)
+    {
+        var importActivity = TestService.Get<IImportActivityUseCase>();
+        var exportToText = TestService.Get<IExportActivityUseCase>();
 
         var importedActivityId = await importActivity.ImportAsync(
-            XingZheQuery.FromActivityId(activityId),
+            query,
             TestContext.CancellationToken);
 
         var content = await exportToText.ToTextAsync(
             importedActivityId,
-            ExportFormatType.GpxV1_1,
+            SerializationFormat.GpxV1_1,
             TestContext.CancellationToken);
 
 

@@ -1,9 +1,10 @@
 ﻿using System.Collections.Immutable;
 using ThabeSoft.Strack.Activities;
 using ThabeSoft.Strack.Contents;
+using ThabeSoft.Strack.Contents.Queries;
 using ThabeSoft.Strack.Samples;
 using ThabeSoft.Strack.Sources;
-using ThabeSoft.Strack.Sources.Infos;
+using ThabeSoft.Strack.Sources.XingZhe;
 using ThabeSoft.Strack.XingZhe.Models;
 
 namespace ThabeSoft.Strack.XingZhe;
@@ -11,15 +12,15 @@ namespace ThabeSoft.Strack.XingZhe;
 
 internal sealed class XingZheContentProvider(
         XingZheClient client
-    ) : IContentProvider
+    ) : IContentQueryHandler
 {
-    public bool CanHandle(IQuery location)
+    public bool CanHandle(IContentQuery location)
     {
         return location is XingZheQuery;
     }
 
-    public async Task<Content> GetAsync(
-        IQuery query,
+    public async Task<Content> HandleAsync(
+        IContentQuery query,
         CancellationToken cancellationToken = default)
     {
         if (query is not XingZheQuery xingZhe)
